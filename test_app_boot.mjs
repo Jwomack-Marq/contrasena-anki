@@ -27,9 +27,12 @@ class El {
     this._cls = new Set(String(attrs.className || '').split(/\s+/).filter(Boolean));
     this.id = attrs.id || ''; this.type = attrs.type || ''; this.name = attrs.name || '';
     this.value = attrs.value || ''; this.checked = !!attrs.checked; this.disabled = false;
-    this.textContent = ''; this._html = ''; this.parent = null;
+    this._text = ''; this._html = ''; this.parent = null;
     if (this.tagName === 'SELECT') this.options = this.children;
   }
+  // Like the DOM, setting the text replaces any child elements.
+  get textContent() { return this._text; }
+  set textContent(v) { this._text = String(v); this.children.length = 0; }
   get classList() {
     const s = this._cls;
     return { add: (...c) => c.forEach(x => s.add(x)),
@@ -42,6 +45,7 @@ class El {
   get innerHTML() { return this._html; }
   set innerHTML(v) { this._html = String(v); this.children.length = 0; }
   appendChild(c) { c.parent = this; this.children.push(c); return c; }
+  append(...cs) { cs.forEach(c => this.appendChild(c)); }
   addEventListener(type, fn) { (this._on || (this._on = {}))[type] = ((this._on[type]) || []).concat(fn); }
   removeEventListener() {} scrollIntoView() {}
   focus() { focused = this; }
@@ -465,6 +469,101 @@ console.log('\n=== audio player ===');
      byId.get('audioStatus').textContent + '")');
 
   ctx.setTimeout = realTimeout;
+}
+
+console.log('\n=== verb charts walk ===');
+{
+  const run = (code) => vm.runInContext(code, ctx);
+  const spoken = [];
+  ctx.SpeechSynthesisUtterance = function (text) { this.text = text; };
+  ctx.speechSynthesis.speak = (u) => spoken.push(u.text);
+  // The section dropdown is a stub <div>; give it the <select>'s options list.
+  const sel = byId.get('previewSection');
+  sel.options = sel.children;
+
+  ok(['chartSubj', 'chartCommands', 'chartParticiples'].every(id => byId.get(id) && byId.get(id).checked),
+     'Options has the three Verb Charts switches, all on by default');
+  const lib = byId.get('libConj');
+  ok(/Verb Charts/.test(lib.children[0].innerHTML), 'Verb Charts is first in the Conjugation list');
+
+  for (const r of document.querySelectorAll('input[name=mode]')) r.checked = r.value === 'conjugation';
+  byId.get('shuffle').checked = false;
+  fire(lib.children[0], 'click', {});
+  ok(/^35 verbs/.test(byId.get('previewMeta').textContent), 'the preview counts verbs  ("' + byId.get('previewMeta').textContent + '")');
+  ok(sel.children[0].value === '__ALL__' && sel.children.length === 36, 'the dropdown offers All verbs plus each of the 35');
+  sel.value = '__ALL__';
+  fire(byId.get('confirmStudy'), 'click', {});
+
+  const grid = byId.get('conjGrid'), face = byId.get('face');
+  const inputs = () => grid.querySelectorAll('.conj-input');
+  const tagText = () => (face.children.find(c => c.className === 'face-tag') || {}).textContent;
+  const chips = () => (face.children.find(c => c.className === 'chart-steps') || { children: [] }).children;
+  const enter = () => fire(inputs()[0], 'keydown', { key: 'Enter', code: 'Enter' });
+  ok(run('state.queue.length') === 35 && face.textContent === 'hablar', 'the session starts on hablar with 35 verbs queued');
+  ok(tagText() === 'present · 1 of 11' && chips().length === 11 && chips()[0].className === 'chart-chip current',
+     'it shows the tense, the step count and a chip per tense  ("' + tagText() + '")');
+
+  ['hablo', 'hablas', 'habla', 'hablamos', 'habláis', 'hablan'].forEach((f, i) => { inputs()[i].value = f; });
+  enter();
+  ok(run('state.conj.submitted') && byId.get('conjCheckBtn').textContent === 'Next tense →', 'Enter grades the present; the button offers the next tense');
+  enter();
+  ok(run('state.cardIndex') === 0 && face.textContent === 'hablar' && tagText() === 'imperfect · 2 of 11',
+     'the next Enter stays on hablar and moves to the imperfect');
+  ok(chips()[0].className === 'chart-chip ok' && chips()[1].className === 'chart-chip current', 'the present chip is ticked');
+
+  // Check grades (or, once graded, moves on); Enter on a blank only hops to the next blank.
+  const check = () => fire(byId.get('conjCheckBtn'), 'click', {});
+  const reveal = () => fire(byId.get('conjRevealBtn'), 'click', {});
+  check(); check();                                   // imperfect left blank: graded wrong
+  reveal();                                           // reveal the preterite
+  const stats = JSON.parse(store.get(STATS_KEY));
+  ok(stats['verb_charts\thablar_preterite'] && stats['verb_charts\thablar_imperfect'] && !stats['verb_charts\thablar_present'],
+     'misses are stored per tense (imperfect, preterite), not for the right present');
+  for (let i = 0; i < 4; i++) { check(); reveal(); }  // future, conditional, both subjunctives
+  check();
+  ok(tagText() === 'commands · 8 of 11' && inputs().length === 7, 'commands has 7 rows');
+  const persons = grid.querySelectorAll('.conj-person').map(p => p.textContent);
+  ok(persons.join('|') === "affirm. tú|neg. tú|Ud.|let's (nosotros)|affirm. vosotros|neg. vosotros|Uds.",
+     'command rows keep their own labels and order  (' + persons.join(', ') + ')');
+  inputs()[1].value = 'hables';
+  fire(grid.querySelectorAll('.conj-play')[1], 'click', {});
+  ok(spoken[spoken.length - 1] === 'no hables', 'a row\'s 🔊 speaks that row of the current tense  ("' + spoken[spoken.length - 1] + '")');
+  check();
+  ok(run('state.conj.results[1]') === 'correct', '"hables" answers the neg. tú row');
+  for (let i = 0; i < 3; i++) { check(); reveal(); }  // participles, present perfect, past perfect
+  ok(tagText() === 'past perfect · 11 of 11', 'the walk ends on the past perfect');
+  const summary = byId.get('conjSummary').textContent;
+  ok(byId.get('conjCheckBtn').textContent === 'Next verb →' && /hablar: 7 \/ 63 · missed: imperfect, preterite/.test(summary),
+     'after the last tense: Next verb, and a summary of the whole verb  ("' + summary + '")');
+  check();
+  ok(face.textContent === 'comer' && tagText() === 'present · 1 of 11' && chips()[0].className === 'chart-chip current',
+     'Next verb starts comer at the present');
+
+  fire(root, 'keydown', { key: 'k', code: 'KeyK' });
+  ok(JSON.parse(store.get(HIDDEN_KEY)).includes('verb_charts\tverb:comer') && face.textContent === 'vivir'
+     && run('state.queue.length') === 34, 'K hides the whole verb and moves on to vivir');
+
+  fire(root, 'keydown', { key: 'Escape', code: 'Escape' });
+  const box = byId.get('chartCommands');
+  box.checked = false;
+  fire(box, 'change', {});
+  ok(JSON.parse(store.get('contrasena-flashcards:setup-v1')).chartCommands === false, 'unticking Commands is saved');
+  ok(/^34 verbs|^35 verbs/.test(byId.get('previewMeta').textContent) && /1 hidden/.test(byId.get('previewMeta').textContent),
+     'the preview counts the hidden verb  ("' + byId.get('previewMeta').textContent + '")');
+  ok(sel.children.some(o => o.value === '__MISSED__'), 'hablar\'s misses offer a missed-verbs list');
+  sel.value = '__ALL__';
+  fire(byId.get('confirmStudy'), 'click', {});
+  ok(run('state.queue[0].steps.length') === 10 && run('state.queue.length') === 34,
+     'without Commands hablar has 10 tenses, and comer stays hidden');
+  fire(root, 'keydown', { key: 'Escape', code: 'Escape' });
+  sel.value = '__MISSED__';
+  fire(byId.get('confirmStudy'), 'click', {});
+  ok(run('state.queue.length') === 1 && run('state.queue[0].steps.map(chartStepOf).join()') ===
+     'imperfect,preterite,future,conditional,present_subjunctive,imperfect_subjunctive,participles,present_perfect,past_perfect',
+     'the missed list walks only hablar\'s missed tenses (commands now off)');
+  fire(root, 'keydown', { key: 'Escape', code: 'Escape' });
+  box.checked = true;
+  fire(box, 'change', {});
 }
 
 console.log(fail ? '\n' + fail + ' check(s) FAILED.' : '\nAll accent checks passed.');

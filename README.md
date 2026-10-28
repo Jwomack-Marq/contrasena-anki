@@ -7,6 +7,7 @@ Open **<https://jwomack-marq.github.io/contrasena-anki/>** on your phone or lapt
 - **How to use:** the app shows a short guide the first time; reopen it any time with **How to use** at the top.
 - **Install it like an app** and it works offline. On Android or a computer, tap **Install app** at the top. On an iPhone, open it in Safari, then Share → *Add to Home Screen*. Android users can also download the **[Android app](https://github.com/Jwomack-Marq/contrasena-anki/releases/latest/download/contrasena-flashcards.apk)** (Android asks you to allow the install, since it isn't from the Play Store; new units show up without reinstalling).
 - **Sharing it with the class:** [share.html](https://jwomack-marq.github.io/contrasena-anki/share.html) is a page with a QR code and the install steps, made to be projected. **Share app** on a computer opens it.
+- **Verb Charts** (top of the Conjugation tab) gives you one of the 35 verbs from the class verb list and has you write its whole chart in order: present, imperfect, preterite, future, conditional, then the subjunctive, commands and perfect tenses. **Options → Verb Charts deck** leaves out the subjunctive, commands, or participles and perfects.
 - **✓ Know it** hides cards you've mastered. Wrong answers in Typing and Conjugation modes are remembered, and **★ Cards I've missed** in the section list reviews only those.
 - Your hidden cards and misses are saved **on your device only**. To move them to another device, use **Options → Export progress / Import progress**.
 
@@ -55,7 +56,7 @@ Everything lives in `localStorage` on each device; nothing leaves it.
 | `contrasena-flashcards:stats-v1` | `{miss, streak}` per card that was ever missed; a card counts as *missed* until it is right twice in a row |
 | `contrasena-flashcards:help-seen-v1` | the how-to guide was closed |
 
-**How cards are identified.** A card is keyed by lesson + section + Spanish + English (direction-independent); a drill verb by lesson + section. The key never mentions the deck file, so the combined decks (`All Units Vocab.tsv`, `contrasena_grammar_all.tsv`) share keys with the per-unit decks: hiding a card in one hides it in the other. If a card's text is corrected, its old hidden/missed state no longer applies to it.
+**How cards are identified.** A card is keyed by lesson + section + Spanish + English (direction-independent); a drill verb by lesson + section. A Verb Charts verb is hidden as a whole (lesson + `verb:` + infinitive), but its misses are kept per tense, so **★ Verbs I've missed** walks only the tenses you got wrong. The key never mentions the deck file, so the combined decks (`All Units Vocab.tsv`, `contrasena_grammar_all.tsv`) share keys with the per-unit decks: hiding a card in one hides it in the other. If a card's text is corrected, its old hidden/missed state no longer applies to it.
 
 Only the first answer to a card in a session is recorded. Without that, looping a set would let a miss clear itself seconds after the answer was shown.
 
@@ -92,6 +93,7 @@ Whenever you want to pull new lessons or fix the bundle:
 ```bash
 node grab_all.mjs --ids output_full/found_ids.txt --out ./output_full   # re-fetch API decks
 node gen_conjugation_decks.mjs   # regenerate the hand-authored grammar decks
+node gen_verb_charts.mjs         # regenerate Verb Charts (cross-checks every other deck)
 node build_flashcards.mjs        # bundle TSVs into index.html + stamp service-worker.js
 npm test                         # the deploy runs this too, and refuses to publish on failure
 git add -A && git commit -m "refresh content" && git push
@@ -178,6 +180,16 @@ When one verb appears in several paradigms, the section name carries the tense (
 Grammar-tab decks open in **En → Sp**, so you see the clue and type the Spanish.
 
 > **Hand fix to re-apply after a grammar re-scrape:** `grammar_15_2` (and its rows in `contrasena_grammar_all.tsv`) puts haber's present and imperfect in one `haber` section, which the drill interleaved as yo/yo/tú/tú…. They were split by hand into `haber_present` and `haber_imperfect`. Re-running `grab_grammar.mjs` undoes this.
+
+### Verb Charts
+
+[gen_verb_charts.mjs](gen_verb_charts.mjs) writes `output_grammar/Verb Charts.tsv`: the 35 verbs of the class handout *Lista de verbos conjugados* (3 regular, 19 irregular, 13 stem- or spelling-changing), each as 11 paradigms in lesson `verb_charts`, sectioned `<verb>_<tense>`. The tenses run present, imperfect, preterite, future, conditional, present subjunctive, imperfect subjunctive, commands (7 rows: affirm. tú … Uds.), participles (*-ndo* and past), present perfect, past perfect. haber and poder have no commands, as in the handout.
+
+The forms are **derived, not typed out**: regular endings plus each verb's irregularities (yo form, stem change, strong preterite, future stem, tú command, participles). The generator then compares every form that another deck also teaches (present, preterite, imperfect, future, conditional, present subjunctive, participles, gerunds, tú and formal commands: 933 forms) and refuses to write the deck on any disagreement. A new deck with person labels must be added to its `DECK_TENSE` table. `node gen_verb_charts.mjs --print dar ir` prints charts one line per tense for proofreading.
+
+Two misprints in the handout are corrected: oír preterite vosotros *oístes* → *oísteis*, and the producir vosotros command *prudicid* → *producid*. reír accepts both *rio/rió* and *riais/riáis*.
+
+In the app, a Verb Charts session walks one verb through its tenses (Check, then **Next tense →**), shows a chip per tense, and after the last one a summary for the verb before **Next verb →**. The steps live in `CHART_STEPS` in [index.html](index.html), and [test_progress.mjs](test_progress.mjs) fails if they drift from the generator's `STEPS`. A negative command row accepts the verb with or without its *no*.
 
 ## Deploying
 

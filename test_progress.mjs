@@ -23,13 +23,16 @@ const NAMES = ['parseTSV', 'parseConjLabel', 'conjPersonIndex', 'buildParadigmQu
   'cardKey', 'paradigmKey', 'itemKey', 'isStruggling', 'applyResult', 'selectCards',
   'sectionOrder', 'dropKeyFromQueue', 'positionAfterDrop', 'sanitizeHidden', 'sanitizeStats',
   'sanitizeSetup', 'buildProgressExport', 'parseProgressImport', 'shareUrlFor', 'lessonTag',
-  'paradigmTags', 'deckHiddenKeys', 'normalizeAnswer', 'checkMatch', 'conjNorm', 'checkMatchStrict'];
+  'paradigmTags', 'deckHiddenKeys', 'normalizeAnswer', 'checkMatch', 'conjNorm', 'checkMatchStrict',
+  'conjCompare', 'isChartLesson', 'isChartEntry', 'chartKey', 'chartStepOf', 'buildChartQueue', 'chartTally'];
 const app = new Function([
   src.match(/const CONJ_PERSONS = \[[^\]]*\];/)[0],
   src.match(/const KEY_SEP = [^;]+;/)[0],
   src.match(/const COMBINING = [^;]+;/)[0],
+  src.match(/const CHART_STEPS = \[[^\]]*\];/)[0],
+  src.match(/const CHART_GROUP = \{[^}]*\};/)[0],
   ...NAMES.map(n => grab(new RegExp('function ' + n + '\\('))),
-].join('\n') + ';return {' + NAMES.join(',') + ', KEY_SEP};')();
+].join('\n') + ';return {' + NAMES.join(',') + ', KEY_SEP, CHART_STEPS};')();
 
 let fail = 0;
 const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) fail++; };
@@ -42,7 +45,8 @@ console.log('=== boot order ===');
   // after the Boot block, a const would be in its temporal dead zone and kill
   // the whole script — the shim test can't see that path, so check statically.
   const boot = src.indexOf('// ---------- Boot ----------');
-  for (const decl of ['const KEY_SEP', 'let hiddenKeys', 'let cardStats', 'const HIDDEN_KEY', 'const verbLabel'])
+  for (const decl of ['const KEY_SEP', 'let hiddenKeys', 'let cardStats', 'const HIDDEN_KEY', 'const verbLabel',
+                      'const CHART_STEPS', 'const CHART_GROUP', 'const CHART_SHORT'])
     ok(src.indexOf(decl) > 0 && src.indexOf(decl) < boot, decl + ' is declared before the boot code');
 }
 
@@ -217,6 +221,74 @@ console.log('\n=== typing a stem ===');
   const stems = deck('output_grammar/grammar_16_irregular_stems.tsv');
   ok(stems.length === 10 && stems.every(c => c.spanish.endsWith('-') && app.checkMatch(c.spanish.slice(0, -1), c.spanish)),
      `all ${stems.length} stem cards take the bare stem`);
+}
+
+console.log('\n=== verb charts deck ===');
+{
+  const cards = deck('output_grammar/Verb Charts.tsv');
+  const verbs = app.buildChartQueue(cards);
+  const lemmas = verbs.map(v => v.lemma);
+  ok(verbs.length === 35 && lemmas.slice(0, 4).join() === 'hablar,comer,vivir,andar' && lemmas[34] === 'volver',
+     `35 verbs in handout order (got ${verbs.length}: ${lemmas.slice(0, 4).join(', ')} … ${lemmas[34]})`);
+  ok(app.isChartEntry({ cards }) && !app.isChartEntry({ cards: deck('output_grammar/grammar_7_1.tsv') }),
+     'the Verb Charts deck is recognised, other decks are not');
+  const genSteps = readFileSync('gen_verb_charts.mjs', 'utf8').match(/const STEPS = \[([^\]]*)\]/)[1].match(/'[^']+'/g);
+  ok(genSteps.map(s => s.slice(1, -1)).join() === app.CHART_STEPS.join(), 'gen_verb_charts.mjs and the app list the tenses in the same order');
+  const noCommands = verbs.filter(v => v.steps.length !== 11).map(v => v.lemma);
+  ok(noCommands.join() === 'haber,poder', '11 tenses per verb; haber and poder have no commands (' + noCommands.join() + ')');
+  ok(verbs.every(v => v.steps.every((p, i, a) => !i ||
+       app.CHART_STEPS.indexOf(app.chartStepOf(a[i - 1])) < app.CHART_STEPS.indexOf(app.chartStepOf(p)))),
+     'every verb walks its tenses in CHART_STEPS order');
+  const bad = [];
+  for (const v of verbs) for (const p of v.steps) {
+    const step = app.chartStepOf(p);
+    if (p.section !== v.lemma + '_' + step) bad.push(p.section);
+    if (step === 'commands') { if (p.rows.length !== 7 || p.rows.some(r => r.canon >= 0)) bad.push(p.section); }
+    else if (step === 'participles') { if (p.rows.length !== 2 || p.rows.some(r => r.canon >= 0)) bad.push(p.section); }
+    else if (p.rows.map(r => r.canon).join() !== '0,1,2,3,4,5') bad.push(p.section);
+    if (p.rows.some(r => /,/.test(r.answer))) bad.push(p.section + ' (comma)');
+  }
+  ok(!bad.length, 'sections are lemma_step; tenses fill yo…ellos once; commands 7 rows, participles 2; no commas'
+     + (bad.length ? ' -> ' + bad.slice(0, 4).join('; ') : ''));
+
+  const count = (opts) => app.buildChartQueue(cards, opts).find(v => v.lemma === 'hablar').steps.length;
+  ok(count({ subj: false }) === 9 && count({ commands: false }) === 10 && count({ perfect: false }) === 8
+     && count({ subj: false, commands: false, perfect: false }) === 5,
+     'each Options group drops its tenses; all off leaves the five indicative tenses');
+
+  // Keys: a raw card, a tense and the verb item all share the verb key.
+  const hablar = verbs[0], vk = app.chartKey(hablar);
+  ok(vk === 'verb_charts' + S + 'verb:hablar' && app.itemKey(hablar) === vk && app.chartKey(cards[0]) === vk
+     && app.chartKey(hablar.steps[3]) === vk, 'card, tense and verb item all key to verb:hablar');
+  ok(app.itemKey(hablar.steps[2]) === app.paradigmKey(hablar.steps[2]), 'a single tense still keys (and records misses) per tense');
+  const st = Object.create(null);
+  app.applyResult(st, app.paradigmKey(hablar.steps[2]), false, 1);    // missed hablar preterite
+  const comer = verbs[1];
+  const hidden = new Set([app.chartKey(comer)]);
+  ok(app.selectCards(cards, '__ALL__', 'chart', hidden, st).every(c => app.chartKey(c) !== app.chartKey(comer)),
+     'a hidden verb leaves every one of its tenses out');
+  const missed = app.buildChartQueue(app.selectCards(cards, '__MISSED__', 'chart', hidden, st));
+  ok(missed.length === 1 && missed[0].lemma === 'hablar' && missed[0].steps.map(app.chartStepOf).join() === 'preterite',
+     'the missed list walks only the missed tense of the missed verb');
+  ok(app.selectCards(cards, app.chartKey(comer), 'chart', null, st).length === 63, 'picking one verb selects all 63 of its forms');
+  const order = app.sectionOrder(cards, 'chart');
+  ok(order[0] === vk && order[1] === app.chartKey(comer) && order.length === 35, 'Next set walks the verbs in deck order');
+  ok(app.deckHiddenKeys(cards, hidden).has(app.chartKey(comer)), 'Unhide all finds hidden chart verbs');
+  const dropped = app.dropKeyFromQueue(verbs, app.chartKey(comer), 1);
+  ok(dropped.queue.length === 34 && dropped.queue[1].lemma === 'vivir', 'Know it drops the whole verb from the queue');
+
+  const t = app.chartTally(hablar.steps.slice(0, 3), [['correct', 'correct'], ['correct', 'wrong'], undefined]);
+  ok(t.right === 3 && t.total === 4 && t.missed.join() === 'imperfect', 'the verb summary counts right forms and names missed tenses');
+  ok(app.sanitizeSetup({ chartSubj: false, chartCommands: true, chartParticiples: 'no' }).chartSubj === false
+     && app.sanitizeSetup({ chartParticiples: 'no' }).chartParticiples === undefined, 'the Options switches survive saving; junk is dropped');
+
+  // Negative commands also take the bare verb; alternatives still work.
+  ok(app.conjCompare('no hables', 'no hables') === 'correct' && app.conjCompare('hables', 'no hables') === 'correct',
+     '"no hables" and "hables" both answer the neg. tú row');
+  ok(app.conjCompare('no riais', 'no riáis/no riais') === 'correct' && app.conjCompare('riáis', 'no riáis/no riais') === 'correct'
+     && app.conjCompare('rio', 'rio/rió') === 'correct', 'both spellings of reír are accepted');
+  ok(app.conjCompare('hables', 'hables') === 'correct' && app.conjCompare('no', 'no hables') === 'wrong',
+     'a plain "no" is still wrong');
 }
 
 console.log('\n=== share link ===');
