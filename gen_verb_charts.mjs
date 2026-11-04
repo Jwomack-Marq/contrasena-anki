@@ -255,7 +255,7 @@ const DECK_TENSE = {
   grammar_12_1: 'imperfect', grammar_12_imperfect_review: 'imperfect',
   grammar_16_1: 'future', grammar_16_future_review: 'future',
   grammar_16_2: 'conditional', grammar_16_conditional_review: 'conditional',
-  grammar_17_2: 'present_subjunctive', grammar_18_1: 'present_subjunctive',
+  grammar_17_Subjunctive: 'present_subjunctive', grammar_18_1: 'present_subjunctive',
   grammar_15_present_perfect: 'present_perfect', grammar_15_past_perfect: 'past_perfect',
 };
 const norm = s => s.normalize('NFC').toLowerCase().trim();

@@ -10,10 +10,11 @@
 //   grammar_16_future_review.tsv            (13 verbs, drill)
 //   grammar_16_conditional_review.tsv       (13 verbs, drill)
 //   grammar_16_irregular_stems.tsv          (10 stem cards: decir -> dir-)
+//   grammar_17_Subjunctive.tsv              (18 verbs, present subjunctive drill)
 // Regular forms are derived; irregulars are transcribed from the textbook
 // tables. Run: node gen_conjugation_decks.mjs && node build_flashcards.mjs
 
-import {writeFileSync} from 'node:fs';
+import {readFileSync, writeFileSync} from 'node:fs';
 
 const PERSONS = [
   'yo (I)',
@@ -112,13 +113,14 @@ const IMPERFECT = [
 
 // sectionSuffix names the tense when one verb appears in several decks
 // (hablar_present_perfect); the app shows it as a tag under the infinitive.
+// A row's own third element overrides it for that verb.
 function build(rows, lesson, sectionSuffix = '') {
   const out = ['#separator:tab', '#html:false', '#tags column:3'];
-  for (const [lemma, forms] of rows) {
+  for (const [lemma, forms, suffix = sectionSuffix] of rows) {
     if (forms.length !== 6) throw new Error('bad form count for ' + lemma);
     forms.forEach((f, i) => {
       if (!f) throw new Error('empty form: ' + lemma + ' ' + i);
-      out.push(`${f}\t${lemma} — ${PERSONS[i]}\tContrasena::lessons::${lesson} Contrasena::sections::${lemma}${sectionSuffix}\t`);
+      out.push(`${f}\t${lemma} — ${PERSONS[i]}\tContrasena::lessons::${lesson} Contrasena::sections::${lemma}${suffix}\t`);
     });
   }
   return out.join('\n') + '\n';
@@ -421,3 +423,59 @@ writeFileSync('output_grammar/grammar_16_irregular_stems.tsv',
     .map(([inf, stem]) => [stem + '-', `${inf} — future & conditional stem (${STEM_MEANING[inf]})`, STEM_GROUP[inf]]),
     'grammar_16_irregular_stems'), 'utf8');
 console.log(`stems:     ${IRREGULAR_STEMS.length} cards`);
+
+// ---------- Unit 17: present subjunctive ----------
+// Every verb on the textbook's 17-2 page, in its groups. The group becomes
+// the section suffix, so the drill tags each verb with it ("stem change").
+// Forms come from the subjunctive stem; a second stem, when given, is for
+// nosotros/vosotros (pensemos, sintamos).
+const SUBJ_END = {
+  ar: ['e', 'es', 'e', 'emos', 'éis', 'en'],
+  er: ['a', 'as', 'a', 'amos', 'áis', 'an'],   // -er and -ir
+};
+const subj = (inf, s, nos = s) => {
+  const E = inf.endsWith('ar') ? SUBJ_END.ar : SUBJ_END.er;
+  return [s + E[0], s + E[1], s + E[2], nos + E[3], nos + E[4], s + E[5]];
+};
+const SUBJUNCTIVE = [
+  // --- regular models: drop the yo -o, add the opposite vowel ---
+  ['revelar',   subj('revelar', 'revel'),                '_regular'],
+  ['pretender', subj('pretender', 'pretend'),            '_regular'],
+  ['definir',   subj('definir', 'defin'),                '_regular'],
+  // --- irregular (the yo form doesn't end in -o) ---
+  ['dar',   ['dé', 'des', 'dé', 'demos', 'deis', 'den'], '_irregular'],
+  ['ir',    subj('ir', 'vay'),                           '_irregular'],
+  ['ser',   subj('ser', 'se'),                           '_irregular'],
+  ['haber', subj('haber', 'hay'),                        '_irregular'],
+  ['estar', ['esté', 'estés', 'esté', 'estemos', 'estéis', 'estén'], '_irregular'],
+  ['saber', subj('saber', 'sep'),                        '_irregular'],
+  // --- -car/-gar/-zar keep their sound: -que, -gue, -ce ---
+  ['sacar',    subj('sacar', 'saqu'),                    '_spelling_change'],
+  ['otorgar',  subj('otorgar', 'otorgu'),                '_spelling_change'],
+  ['reforzar', subj('reforzar', 'refuerc', 'reforc'),    '_spelling_and_stem_change'],
+  // --- stem-changing -ar/-er: nosotros/vosotros use the infinitive stem ---
+  ['entender', subj('entender', 'entiend', 'entend'),    '_stem_change'],
+  ['pensar',   subj('pensar', 'piens', 'pens'),          '_stem_change'],
+  ['poder',    subj('poder', 'pued', 'pod'),             '_stem_change'],
+  // --- stem-changing -ir: nosotros/vosotros change e > i, o > u ---
+  ['sentir',   subj('sentir', 'sient', 'sint'),          '_-ir_stem_change'],
+  // --- irregular yo: the subjunctive keeps the yo stem everywhere ---
+  ['decir',    subj('decir', 'dig'),                     '_irregular_yo'],
+  ['ofrecer',  subj('ofrecer', 'ofrezc'),                '_irregular_yo'],
+  ['tener',    subj('tener', 'teng'),                    '_irregular_yo'],
+];
+const subjDeck = build(SUBJUNCTIVE, 'grammar_17_Subjunctive');
+writeFileSync('output_grammar/grammar_17_Subjunctive.tsv', subjDeck, 'utf8');
+console.log(`subjunctive: ${SUBJUNCTIVE.length} verbs, ${SUBJUNCTIVE.length*6} cards`);
+
+// This deck replaces the scraped grammar_17_2 (3 models + 6 irregulars). The
+// combined grammar deck gets the same rows in its place, so hiding a verb in
+// one hides it in the other.
+const ALL_GRAMMAR = 'output_grammar/contrasena_grammar_all.tsv';
+const unit17 = /\tContrasena::lessons::grammar_17_(2|Subjunctive) /;
+const allLines = readFileSync(ALL_GRAMMAR, 'utf8').split('\n');
+let at = allLines.findIndex(l => unit17.test(l));
+const kept = allLines.filter(l => !unit17.test(l));
+if (at < 0) at = kept.length - 1;                 // before the trailing newline
+kept.splice(at, 0, ...subjDeck.split('\n').filter(l => l && !l.startsWith('#')));
+writeFileSync(ALL_GRAMMAR, kept.join('\n'), 'utf8');

@@ -315,60 +315,120 @@ hablaría	Hablar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons:
 hablaríamos	Hablar — nosotros/nosotras (we)	Contrasena::lessons::grammar_16_2 Contrasena::sections::hablar	
 hablaríais	Hablar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_16_2 Contrasena::sections::hablar	
 hablarían	Hablar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_16_2 Contrasena::sections::hablar	
-revele	-AR verbs revelar — yo (I)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ar_verbs_revelar	
-pretenda	-ER verbs pretender — yo (I)	Contrasena::lessons::grammar_17_2 Contrasena::sections::er_verbs_pretender	
-defina	-IR verbs definir — yo (I)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir_verbs_definir	
-reveles	-AR verbs revelar — tú (you, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ar_verbs_revelar	
-pretendas	-ER verbs pretender — tú (you, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::er_verbs_pretender	
-definas	-IR verbs definir — tú (you, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir_verbs_definir	
-revele	-AR verbs revelar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ar_verbs_revelar	
-pretenda	-ER verbs pretender — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::er_verbs_pretender	
-defina	-IR verbs definir — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir_verbs_definir	
-revelemos	-AR verbs revelar — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ar_verbs_revelar	
-pretendamos	-ER verbs pretender — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_2 Contrasena::sections::er_verbs_pretender	
-definamos	-IR verbs definir — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir_verbs_definir	
-reveléis	-AR verbs revelar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ar_verbs_revelar	
-pretendáis	-ER verbs pretender — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::er_verbs_pretender	
-defináis	-IR verbs definir — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir_verbs_definir	
-revelen	-AR verbs revelar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ar_verbs_revelar	
-pretendan	-ER verbs pretender — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::er_verbs_pretender	
-definan	-IR verbs definir — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir_verbs_definir	
-dé	dar — yo (I)	Contrasena::lessons::grammar_17_2 Contrasena::sections::dar	
-vaya	ir — yo (I)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir	
-sea	ser — yo (I)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ser	
-haya	haber — yo (I)	Contrasena::lessons::grammar_17_2 Contrasena::sections::haber	
-esté	estar — yo (I)	Contrasena::lessons::grammar_17_2 Contrasena::sections::estar	
-sepa	saber — yo (I)	Contrasena::lessons::grammar_17_2 Contrasena::sections::saber	
-des	dar — tú (you, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::dar	
-vayas	ir — tú (you, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir	
-seas	ser — tú (you, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ser	
-hayas	haber — tú (you, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::haber	
-estés	estar — tú (you, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::estar	
-sepas	saber — tú (you, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::saber	
-dé	dar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::dar	
-vaya	ir — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir	
-sea	ser — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ser	
-haya	haber — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::haber	
-esté	estar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::estar	
-sepa	saber — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::saber	
-demos	dar — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_2 Contrasena::sections::dar	
-vayamos	ir — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir	
-seamos	ser — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ser	
-hayamos	haber — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_2 Contrasena::sections::haber	
-estemos	estar — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_2 Contrasena::sections::estar	
-sepamos	saber — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_2 Contrasena::sections::saber	
-deis	dar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::dar	
-vayáis	ir — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir	
-seáis	ser — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ser	
-hayáis	haber — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::haber	
-estéis	estar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::estar	
-sepáis	saber — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::saber	
-den	dar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::dar	
-vayan	ir — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ir	
-sean	ser — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::ser	
-hayan	haber — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::haber	
-estén	estar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::estar	
-sepan	saber — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_2 Contrasena::sections::saber	
+revele	revelar — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::revelar_regular	
+reveles	revelar — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::revelar_regular	
+revele	revelar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::revelar_regular	
+revelemos	revelar — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::revelar_regular	
+reveléis	revelar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::revelar_regular	
+revelen	revelar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::revelar_regular	
+pretenda	pretender — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pretender_regular	
+pretendas	pretender — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pretender_regular	
+pretenda	pretender — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pretender_regular	
+pretendamos	pretender — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pretender_regular	
+pretendáis	pretender — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pretender_regular	
+pretendan	pretender — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pretender_regular	
+defina	definir — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::definir_regular	
+definas	definir — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::definir_regular	
+defina	definir — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::definir_regular	
+definamos	definir — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::definir_regular	
+defináis	definir — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::definir_regular	
+definan	definir — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::definir_regular	
+dé	dar — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::dar_irregular	
+des	dar — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::dar_irregular	
+dé	dar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::dar_irregular	
+demos	dar — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::dar_irregular	
+deis	dar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::dar_irregular	
+den	dar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::dar_irregular	
+vaya	ir — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ir_irregular	
+vayas	ir — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ir_irregular	
+vaya	ir — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ir_irregular	
+vayamos	ir — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ir_irregular	
+vayáis	ir — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ir_irregular	
+vayan	ir — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ir_irregular	
+sea	ser — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ser_irregular	
+seas	ser — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ser_irregular	
+sea	ser — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ser_irregular	
+seamos	ser — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ser_irregular	
+seáis	ser — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ser_irregular	
+sean	ser — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ser_irregular	
+haya	haber — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::haber_irregular	
+hayas	haber — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::haber_irregular	
+haya	haber — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::haber_irregular	
+hayamos	haber — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::haber_irregular	
+hayáis	haber — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::haber_irregular	
+hayan	haber — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::haber_irregular	
+esté	estar — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::estar_irregular	
+estés	estar — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::estar_irregular	
+esté	estar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::estar_irregular	
+estemos	estar — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::estar_irregular	
+estéis	estar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::estar_irregular	
+estén	estar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::estar_irregular	
+sepa	saber — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::saber_irregular	
+sepas	saber — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::saber_irregular	
+sepa	saber — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::saber_irregular	
+sepamos	saber — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::saber_irregular	
+sepáis	saber — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::saber_irregular	
+sepan	saber — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::saber_irregular	
+saque	sacar — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sacar_spelling_change	
+saques	sacar — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sacar_spelling_change	
+saque	sacar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sacar_spelling_change	
+saquemos	sacar — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sacar_spelling_change	
+saquéis	sacar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sacar_spelling_change	
+saquen	sacar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sacar_spelling_change	
+otorgue	otorgar — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::otorgar_spelling_change	
+otorgues	otorgar — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::otorgar_spelling_change	
+otorgue	otorgar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::otorgar_spelling_change	
+otorguemos	otorgar — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::otorgar_spelling_change	
+otorguéis	otorgar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::otorgar_spelling_change	
+otorguen	otorgar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::otorgar_spelling_change	
+refuerce	reforzar — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::reforzar_spelling_and_stem_change	
+refuerces	reforzar — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::reforzar_spelling_and_stem_change	
+refuerce	reforzar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::reforzar_spelling_and_stem_change	
+reforcemos	reforzar — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::reforzar_spelling_and_stem_change	
+reforcéis	reforzar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::reforzar_spelling_and_stem_change	
+refuercen	reforzar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::reforzar_spelling_and_stem_change	
+entienda	entender — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::entender_stem_change	
+entiendas	entender — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::entender_stem_change	
+entienda	entender — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::entender_stem_change	
+entendamos	entender — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::entender_stem_change	
+entendáis	entender — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::entender_stem_change	
+entiendan	entender — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::entender_stem_change	
+piense	pensar — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pensar_stem_change	
+pienses	pensar — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pensar_stem_change	
+piense	pensar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pensar_stem_change	
+pensemos	pensar — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pensar_stem_change	
+penséis	pensar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pensar_stem_change	
+piensen	pensar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::pensar_stem_change	
+pueda	poder — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::poder_stem_change	
+puedas	poder — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::poder_stem_change	
+pueda	poder — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::poder_stem_change	
+podamos	poder — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::poder_stem_change	
+podáis	poder — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::poder_stem_change	
+puedan	poder — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::poder_stem_change	
+sienta	sentir — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sentir_-ir_stem_change	
+sientas	sentir — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sentir_-ir_stem_change	
+sienta	sentir — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sentir_-ir_stem_change	
+sintamos	sentir — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sentir_-ir_stem_change	
+sintáis	sentir — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sentir_-ir_stem_change	
+sientan	sentir — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::sentir_-ir_stem_change	
+diga	decir — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::decir_irregular_yo	
+digas	decir — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::decir_irregular_yo	
+diga	decir — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::decir_irregular_yo	
+digamos	decir — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::decir_irregular_yo	
+digáis	decir — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::decir_irregular_yo	
+digan	decir — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::decir_irregular_yo	
+ofrezca	ofrecer — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ofrecer_irregular_yo	
+ofrezcas	ofrecer — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ofrecer_irregular_yo	
+ofrezca	ofrecer — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ofrecer_irregular_yo	
+ofrezcamos	ofrecer — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ofrecer_irregular_yo	
+ofrezcáis	ofrecer — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ofrecer_irregular_yo	
+ofrezcan	ofrecer — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::ofrecer_irregular_yo	
+tenga	tener — yo (I)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::tener_irregular_yo	
+tengas	tener — tú (you, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::tener_irregular_yo	
+tenga	tener — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::tener_irregular_yo	
+tengamos	tener — nosotros/nosotras (we)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::tener_irregular_yo	
+tengáis	tener — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::tener_irregular_yo	
+tengan	tener — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_17_Subjunctive Contrasena::sections::tener_irregular_yo	
 revele	-AR verbs revelar — yo (I)	Contrasena::lessons::grammar_18_1 Contrasena::sections::ar_verbs_revelar	
 pretenda	-ER verbs pretender — yo (I)	Contrasena::lessons::grammar_18_1 Contrasena::sections::er_verbs_pretender	
 defina	-IR verbs definir — yo (I)	Contrasena::lessons::grammar_18_1 Contrasena::sections::ir_verbs_definir	

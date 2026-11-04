@@ -172,6 +172,7 @@ from a deck requires the matching `VERB_GLOSS` edit.
 | `grammar_15_participle_agreement.tsv` | Grammar | participles as adjectives (*las ventanas ___* → *cerradas*) |
 | `grammar_15_present_perfect.tsv` / `grammar_15_past_perfect.tsv` | Conjugation | full paradigms (*he hablado*, *había hablado*), built as haber + participle |
 | `grammar_15_perfect_in_context.tsv` | Grammar | fill-in sentences mixing both tenses |
+| `grammar_17_Subjunctive.tsv` | Conjugation | present subjunctive of all 19 verbs on the textbook's 17-2 page: regular models, the six irregulars (*dé, vaya, sea, haya, esté, sepa*), -car/-gar/-zar spelling changes, stem-changers (-ar/-er and -ir) and irregular-yo verbs; each tagged with its group |
 
 The generator checks its own output: agreement answers must be the participle with the right ending, and every sentence answer must be a real form of its tense. Labels must read `verb — rest` with one dash, because the app takes the verb from before it.
 
@@ -180,6 +181,8 @@ When one verb appears in several paradigms, the section name carries the tense (
 Grammar-tab decks open in **En → Sp**, so you see the clue and type the Spanish.
 
 > **Hand fix to re-apply after a grammar re-scrape:** `grammar_15_2` (and its rows in `contrasena_grammar_all.tsv`) puts haber's present and imperfect in one `haber` section, which the drill interleaved as yo/yo/tú/tú…. They were split by hand into `haber_present` and `haber_imperfect`. Re-running `grab_grammar.mjs` undoes this.
+>
+> It would also bring back the scraped `grammar_17_2.tsv` (3 models + 6 irregulars), which `grammar_17_Subjunctive.tsv` replaces. Delete it and re-run `gen_conjugation_decks.mjs`, which swaps the 17-2 rows in `contrasena_grammar_all.tsv` for its own.
 
 ### Verb Charts
 

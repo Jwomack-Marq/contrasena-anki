@@ -63,7 +63,8 @@ console.log('\n=== shared keys between unit and combined decks ===');
      (orphans.length ? `; ${orphans.length} not, e.g. ${orphans[0].spanish}` : '') + ')');
 
   const grammarKeys = new Set();
-  for (const f of readdirSync('output_grammar').filter(n => /^grammar_\d+_\d+\.tsv$/.test(n)))
+  // grammar_17_Subjunctive is hand-authored, but stands in for the scraped 17-2 page.
+  for (const f of readdirSync('output_grammar').filter(n => /^grammar_\d+_(\d+|Subjunctive)\.tsv$/.test(n)))
     for (const c of deck('output_grammar/' + f)) grammarKeys.add(app.cardKey(c));
   const gAll = deck('output_grammar/contrasena_grammar_all.tsv');
   const gOrphans = gAll.filter(c => !grammarKeys.has(app.cardKey(c)));
@@ -101,6 +102,16 @@ console.log('\n=== drill verbs are distinguishable ===');
   ok(ser.length > 1 && new Set(ser.map(([, t]) => t)).size === ser.length,
      `the combined deck's ${ser.length} "ser" paradigms all get different tags`);
   ok(app.lessonTag('grammar_16_1') === 'Unit 16 · Grammar 1', 'lessonTag("grammar_16_1")');
+
+  // Unit 17: every verb the textbook's subjunctive page lists, tagged with its group.
+  const subj = app.buildParadigmQueue(deck('output_grammar/grammar_17_Subjunctive.tsv'));
+  const groups = app.paradigmTags(subj);
+  const want = 'revelar pretender definir dar ir ser haber estar saber sacar otorgar reforzar entender pensar poder sentir decir ofrecer tener';
+  ok(subj.map(p => p.lemma).join(' ') === want, 'grammar_17_Subjunctive has all 19 textbook verbs');
+  ok(subj.every(p => p.rows.map(r => r.canon).join() === '0,1,2,3,4,5'), 'each fills yo…ellos once');
+  ok(groups.get(app.paradigmKey(subj[3])) === 'irregular' && groups.get(app.paradigmKey(subj[15])) === '-ir stem change'
+     && groups.get(app.paradigmKey(subj[18])) === 'irregular yo', 'each verb is tagged with its group (dar: irregular, sentir: -ir stem change)');
+  ok(!readdirSync('output_grammar').includes('grammar_17_2.tsv'), 'the scraped 17-2 deck it replaces is gone');
 }
 
 console.log('\n=== missed-card stats ===');
