@@ -10,7 +10,8 @@
 //   grammar_16_future_review.tsv            (13 verbs, drill)
 //   grammar_16_conditional_review.tsv       (13 verbs, drill)
 //   grammar_16_irregular_stems.tsv          (10 stem cards: decir -> dir-)
-//   grammar_17_Subjunctive.tsv              (18 verbs, present subjunctive drill)
+//   grammar_17_Subjunctive.tsv              (19 verbs, present subjunctive drill)
+//   grammar_17_Subjunctive_or_Indicative.tsv (trigger phrase -> mood / form)
 // Regular forms are derived; irregulars are transcribed from the textbook
 // tables. Run: node gen_conjugation_decks.mjs && node build_flashcards.mjs
 
@@ -467,6 +468,79 @@ const SUBJUNCTIVE = [
 const subjDeck = build(SUBJUNCTIVE, 'grammar_17_Subjunctive');
 writeFileSync('output_grammar/grammar_17_Subjunctive.tsv', subjDeck, 'utf8');
 console.log(`subjunctive: ${SUBJUNCTIVE.length} verbs, ${SUBJUNCTIVE.length*6} cards`);
+
+// ---------- Units 17-18: subjunctive or indicative? ----------
+// From the class handout "Usos del subjuntivo": every indicative trigger on
+// it, each next to a close subjunctive one (Creo que / No creo que), plus
+// ojalá, tal vez, quizá and a few from each subjunctive-only group. The verb
+// is blanked so the trigger decides; the answer is "mood / form", and typing
+// either one is graded correct. Forms are derived, not typed in: indicative
+// from PRESENT, subjunctive from SUBJUNCTIVE or the yo stem (hago -> haga).
+const presentOf = new Map(PRESENT);
+const subjOf = new Map(SUBJUNCTIVE.map(([inf, forms]) => [inf, forms]));
+const moodForm = (mood, inf, person) => {
+  if (mood === 'indicativo') {
+    const f = presentOf.get(inf);
+    if (!f) throw new Error('no present tense for ' + inf);
+    return f[person];
+  }
+  if (mood !== 'subjuntivo') throw new Error('mood must be subjuntivo or indicativo: ' + mood);
+  if (subjOf.has(inf)) return subjOf.get(inf)[person];
+  const yo = presentOf.get(inf)?.[0];
+  if (yo && !yo.endsWith('o')) throw new Error('yo form does not end in -o: ' + inf);
+  return subj(inf, yo ? yo.slice(0, -1) : inf.slice(0, -2))[person];
+};
+const IND = 'indicativo', SUB = 'subjuntivo', EL = 2, TU = 1;
+const MOOD = [
+  // --- impersonal expressions (Lección 17): ___ sol ---
+  [IND, 'hacer', EL, 'Es cierto que ___ sol.',           "It's true that it's sunny.",           'impersonal_expressions'],
+  [SUB, 'hacer', EL, 'No es cierto que ___ sol.',        "It isn't true that it's sunny.",       'impersonal_expressions'],
+  [IND, 'hacer', EL, 'Es seguro que ___ sol.',           "It's certain that it's sunny.",        'impersonal_expressions'],
+  [SUB, 'hacer', EL, 'No es seguro que ___ sol.',        "It isn't certain that it's sunny.",    'impersonal_expressions'],
+  [IND, 'hacer', EL, 'Es verdad que ___ sol.',           "It's true that it's sunny.",           'impersonal_expressions'],
+  [SUB, 'hacer', EL, 'Es posible que ___ sol.',          "It's possible that it's sunny.",       'impersonal_expressions'],
+  [IND, 'hacer', EL, 'Es evidente que ___ sol.',         "It's evident that it's sunny.",        'impersonal_expressions'],
+  [SUB, 'hacer', EL, 'Es probable que ___ sol.',         "It's likely that it's sunny.",         'impersonal_expressions'],
+  [IND, 'hacer', EL, 'Es obvio que ___ sol.',            "It's obvious that it's sunny.",        'impersonal_expressions'],
+  [SUB, 'hacer', EL, 'Es dudoso que ___ sol.',           "It's doubtful that it's sunny.",       'impersonal_expressions'],
+  [IND, 'hacer', EL, 'No hay duda de que ___ sol.',      "There's no doubt that it's sunny.",    'impersonal_expressions'],
+  [SUB, 'hacer', EL, 'Es una lástima que no ___ sol.',   "It's a shame that it isn't sunny.",    'impersonal_expressions'],
+  // --- ojalá and similar (Lección 18): todo ___ bien ---
+  [SUB, 'ir', EL, 'Ojalá que todo ___ bien.',            'I hope everything goes well.',         'ojala_tal_vez_quiza'],
+  [SUB, 'ir', EL, 'Tal vez todo ___ bien.',              'Perhaps everything will go well.',     'ojala_tal_vez_quiza'],
+  [SUB, 'ir', EL, 'Quizá todo ___ bien.',                'Perhaps everything will go well.',     'ojala_tal_vez_quiza'],
+  // --- wanting, willing and recommendation ---
+  [SUB, 'estudiar', TU, 'Quiero que (tú) ___.',          'I want you to study.',                 'wanting_and_recommending'],
+  [SUB, 'estudiar', TU, 'Recomiendo que (tú) ___.',      'I recommend that you study.',          'wanting_and_recommending'],
+  [SUB, 'estudiar', TU, 'Pido que (tú) ___.',            'I ask you to study.',                  'wanting_and_recommending'],
+  // --- feelings and emotions ---
+  [SUB, 'venir', TU, 'Espero que (tú) ___.',             "I hope that you'll come.",             'feelings'],
+  [SUB, 'venir', TU, 'Me alegro de que (tú) ___.',       "I'm glad that you'll come.",           'feelings'],
+  [SUB, 'venir', TU, 'Me sorprende que (tú) ___.',       "I'm surprised that you'll come.",      'feelings'],
+  // --- doubt vs. certainty and belief: ___ verdad ---
+  [IND, 'ser', EL, 'Creo que ___ verdad.',               "I believe it's true.",                 'doubt_vs_certainty'],
+  [SUB, 'ser', EL, 'No creo que ___ verdad.',            "I don't think it's true.",             'doubt_vs_certainty'],
+  [IND, 'ser', EL, 'Estoy seguro de que ___ verdad.',    "I'm sure it's true.",                  'doubt_vs_certainty'],
+  [SUB, 'ser', EL, 'No estoy seguro de que ___ verdad.', "I'm not sure it's true.",              'doubt_vs_certainty'],
+  [IND, 'ser', EL, 'No dudo que ___ verdad.',            "I don't doubt it's true.",             'doubt_vs_certainty'],
+  [SUB, 'ser', EL, 'Dudo que ___ verdad.',               "I doubt it's true.",                   'doubt_vs_certainty'],
+  [IND, 'ser', EL, 'Pienso que ___ verdad.',             "I think it's true.",                   'doubt_vs_certainty'],
+  [SUB, 'ser', EL, 'Niego que ___ verdad.',              "I deny that it's true.",               'doubt_vs_certainty'],
+  [IND, 'ser', EL, 'Sé que ___ verdad.',                 "I know it's true.",                    'doubt_vs_certainty'],
+  [SUB, 'ser', EL, 'Puede que ___ verdad.',              'It may be true.',                      'doubt_vs_certainty'],
+];
+// A label whose text after the dash starts with a person ("tú ...") would be
+// read by the app as a conjugation row, so sentences may not start with one.
+const PERSON_START = /^(yo|t[úu]|él|ella|nosotr|vosotr|ellos|ellas)(?![a-záéíóúñü])/i;
+const moodRows = MOOD.map(([mood, inf, person, sentence, en, sec]) => {
+  if (PERSON_START.test(sentence)) throw new Error('sentence starts with a person: ' + sentence);
+  if (!sentence.includes('___')) throw new Error('sentence has no blank: ' + sentence);
+  return [`${mood} / ${moodForm(mood, inf, person)}`, `${inf} — ${sentence} (${en})`, sec];
+});
+writeFileSync('output_grammar/grammar_17_Subjunctive_or_Indicative.tsv',
+  buildList(moodRows, 'grammar_17_Subjunctive_or_Indicative'), 'utf8');
+console.log(`subj/indic: ${moodRows.length} cards (${MOOD.filter(r => r[0] === IND).length} indicativo, ` +
+            `${MOOD.filter(r => r[0] === SUB).length} subjuntivo)`);
 
 // This deck replaces the scraped grammar_17_2 (3 models + 6 irregulars). The
 // combined grammar deck gets the same rows in its place, so hiding a verb in

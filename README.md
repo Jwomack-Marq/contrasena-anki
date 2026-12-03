@@ -67,8 +67,13 @@ Only the first answer to a card in a session is recorded. Without that, looping 
 Vocabulary covers **units 1-18**. `output_full/` holds exactly **one** TSV per deck, named
 the way it appears in the app: `Unit 3 Vocab 1.tsv`, `Unit 11 Vocab 2.tsv`, plus named
 extras (`Unit 2 Classroom Phrases.tsv`, `Unit 4 Pronunciation.tsv`, `Unit 8
-Connectors.tsv`, `Unit 13 Time Expressions.tsv`, `Unit 16 Abbreviations.tsv`) and the
-combined `All Units Vocab.tsv`.
+Connectors.tsv`, `Unit 13 Time Expressions.tsv`, `Unit 16 Abbreviations.tsv`, `Unit 17
+Subjunctive Verbs.tsv`) and the combined `All Units Vocab.tsv`.
+
+`Unit 17 Subjunctive Verbs.tsv` is hand-written from the class handout *Usos del
+subjuntivo*: every trigger word on it (*dudoso, mandar, ojalá, negar…*), once each,
+sectioned by the handout's groups, verbs as infinitives. Its rows are also in `All Units
+Vocab.tsv` (after the other Unit 17 rows); edit both together.
 
 Each lesson used to exist three times over — a v1 scrape, a v2 scrape, and a PDF scrape
 in `output_pdfs/`. The **v2 scrape won**: the v1 files carried section headings as fake
@@ -79,7 +84,9 @@ The unit filter in the app reads the `Contrasena::lessons::` tag inside each fil
 the filename, so renaming a deck is safe; the tags still carry the original lesson ids.
 
 Every vocab deck carries real audio except **Unit 3 Vocab 1** and **Unit 16
-Abbreviations**, which fall back to browser text-to-speech.
+Abbreviations**, which fall back to browser text-to-speech. **Unit 17 Subjunctive Verbs**
+is mostly text-to-speech: only the 10 words with a recording of the identical Spanish in
+another unit's deck (*fácil, creer, saber…*) reuse that MP3.
 
 The show_hide API text is occasionally mistyped where the ADA pages are correct (e.g.
 `dorado/dorado`, `sencillo/secilla`, `comprometido/compremetida`). Units 14-18 were
@@ -173,6 +180,7 @@ from a deck requires the matching `VERB_GLOSS` edit.
 | `grammar_15_present_perfect.tsv` / `grammar_15_past_perfect.tsv` | Conjugation | full paradigms (*he hablado*, *había hablado*), built as haber + participle |
 | `grammar_15_perfect_in_context.tsv` | Grammar | fill-in sentences mixing both tenses |
 | `grammar_17_Subjunctive.tsv` | Conjugation | present subjunctive of all 19 verbs on the textbook's 17-2 page: regular models, the six irregulars (*dé, vaya, sea, haya, esté, sepa*), -car/-gar/-zar spelling changes, stem-changers (-ar/-er and -ir) and irregular-yo verbs; each tagged with its group |
+| `grammar_17_Subjunctive_or_Indicative.tsv` | Grammar | from the handout *Usos del subjuntivo*: a trigger phrase with the verb blanked (*ser — No creo que ___ verdad.*) → `subjuntivo / sea`; typing either the mood or the form counts. All 11 indicative triggers, each beside a close subjunctive one (*Creo que* / *No creo que*), plus *ojalá, tal vez, quizá* and three each of wanting and feelings. Forms are derived from the present and subjunctive tables |
 
 The generator checks its own output: agreement answers must be the participle with the right ending, and every sentence answer must be a real form of its tense. Labels must read `verb — rest` with one dash, because the app takes the verb from before it.
 
