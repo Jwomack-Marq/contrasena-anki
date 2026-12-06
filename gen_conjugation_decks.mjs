@@ -12,6 +12,19 @@
 //   grammar_16_irregular_stems.tsv          (10 stem cards: decir -> dir-)
 //   grammar_17_Subjunctive.tsv              (19 verbs, present subjunctive drill)
 //   grammar_17_Subjunctive_or_Indicative.tsv (trigger phrase -> mood / form)
+//   grammar_19_ser_estar.tsv                (ser, estar x 5 tenses, drill)
+//   grammar_19_ser_estar_meanings.tsv       (listo -> ser listo or estar listo)
+//   grammar_19_preterite_imperfect_meanings.tsv (I met -> pretérito / conocí)
+//   grammar_20_present.tsv                  (24 verbs, present tense drill)
+//   grammar_20_object_pronouns.tsv          (direct, indirect, le + lo -> se lo)
+//   grammar_21_subjunctive_triggers.tsv     (creer -> indicativo, dudar -> subjuntivo)
+//   grammar_21_adverbial_conjunctions.tsv   (unless -> a menos que)
+//   grammar_22_gustar_verbs.tsv             (to bore -> aburrir)
+//   grammar_22_past_subjunctive.tsv         (15 verbs, -ra forms, drill)
+//   grammar_23_comparatives.tsv             (mejor, el mejor, tan ... como)
+//   grammar_23_relative_pronouns.tsv        (whose -> cuyo / cuya ...)
+//   grammar_24_reflexive_present.tsv        (4 verbs, me conecto, drill)
+//   grammar_24_reflexive_verbs.tsv          (reciprocal, change, meaning changes)
 // Regular forms are derived; irregulars are transcribed from the textbook
 // tables. Run: node gen_conjugation_decks.mjs && node build_flashcards.mjs
 
@@ -127,15 +140,27 @@ function build(rows, lesson, sectionSuffix = '') {
   return out.join('\n') + '\n';
 }
 
+// A label whose text after the dash starts with a person ("tú ...") would be
+// read by the app as a conjugation row, so list cards may not start with one.
+const PERSON_START = /^(yo|t[úu]|él|ella|nosotr|vosotr|ellos|ellas)(?![a-záéíóúñü])/i;
+
 // One card per row for decks that aren't paradigms: [spanish, label, section].
 // Labels must read "lemma — rest" with exactly one dash, because the app and
 // test_verb_gloss.mjs take the verb from the text before it.
 function buildList(rows, lesson) {
   const out = ['#separator:tab', '#html:false', '#tags column:3'];
+  const seen = new Set();
   for (const [spanish, label, section] of rows) {
     if (!spanish || !label || !section) throw new Error('incomplete row: ' + spanish + ' / ' + label);
-    if (label.split(' — ').length !== 2) throw new Error('label needs exactly one " — ": ' + label);
-    out.push(`${spanish}\t${label}\tContrasena::lessons::${lesson} Contrasena::sections::${section}\t`);
+    const parts = label.split(' — ');
+    if (parts.length !== 2) throw new Error('label needs exactly one " — ": ' + label);
+    if (PERSON_START.test(parts[1])) throw new Error('label starts with a person after the dash: ' + label);
+    // Typing mode splits answers on "/" and ",", and can't type "…".
+    if (/[,…]/.test(spanish)) throw new Error('answer has a comma or "…": ' + spanish);
+    const row = `${spanish}\t${label}\tContrasena::lessons::${lesson} Contrasena::sections::${section}\t`;
+    if (seen.has(row)) throw new Error('duplicate card: ' + label);
+    seen.add(row);
+    out.push(row);
   }
   return out.join('\n') + '\n';
 }
@@ -529,11 +554,8 @@ const MOOD = [
   [IND, 'ser', EL, 'Sé que ___ verdad.',                 "I know it's true.",                    'doubt_vs_certainty'],
   [SUB, 'ser', EL, 'Puede que ___ verdad.',              'It may be true.',                      'doubt_vs_certainty'],
 ];
-// A label whose text after the dash starts with a person ("tú ...") would be
-// read by the app as a conjugation row, so sentences may not start with one.
-const PERSON_START = /^(yo|t[úu]|él|ella|nosotr|vosotr|ellos|ellas)(?![a-záéíóúñü])/i;
+// buildList refuses a sentence that starts with a person (see PERSON_START).
 const moodRows = MOOD.map(([mood, inf, person, sentence, en, sec]) => {
-  if (PERSON_START.test(sentence)) throw new Error('sentence starts with a person: ' + sentence);
   if (!sentence.includes('___')) throw new Error('sentence has no blank: ' + sentence);
   return [`${mood} / ${moodForm(mood, inf, person)}`, `${inf} — ${sentence} (${en})`, sec];
 });
@@ -541,6 +563,322 @@ writeFileSync('output_grammar/grammar_17_Subjunctive_or_Indicative.tsv',
   buildList(moodRows, 'grammar_17_Subjunctive_or_Indicative'), 'utf8');
 console.log(`subj/indic: ${moodRows.length} cards (${MOOD.filter(r => r[0] === IND).length} indicativo, ` +
             `${MOOD.filter(r => r[0] === SUB).length} subjuntivo)`);
+
+// ---------- Units 19-24 ----------
+// Forms come from the tables above (PRESENT, PRETERITE, IMPERFECT, the Unit 16
+// endings), not typed in again. The list decks follow each textbook page's
+// own table, in its order and with its English unless a comment says otherwise.
+const preteriteOf = new Map(PRETERITE), imperfectOf = new Map(IMPERFECT);
+const tableForm = (table, name, inf) => {
+  const f = table.get(inf);
+  if (!f) throw new Error(`no ${name} for ${inf}`);
+  return f;
+};
+const regularPresent = (inf) => { const s = inf.slice(0, -2); return PRES_END[inf.slice(-2)].map(e => s + e); };
+const imperfectFor = (inf) => imperfectOf.get(inf) ?? (inf.endsWith('ar') ? impAr : impEr)(inf);
+const writeDeck = (lesson, tsv) => {
+  writeFileSync(`output_grammar/${lesson}.tsv`, tsv, 'utf8');
+  console.log(`${lesson}: ${tsv.split('\n').filter(l => l && !l.startsWith('#')).length} cards`);
+};
+
+// ---------- Unit 19: ser and estar; preterite and imperfect ----------
+// 19-1 puts ser and estar side by side in five tenses. One section per verb
+// and tense (ser_preterite), so the drill tags each verb with its tense.
+const TENSES_19 = {
+  present:     (inf) => tableForm(presentOf, 'present', inf),
+  imperfect:   imperfectFor,                                   // estaba
+  preterite:   (inf) => tableForm(preteriteOf, 'preterite', inf),
+  future:      (inf) => FUT_END.map(e => inf + e),
+  conditional: (inf) => COND_END.map(e => inf + e),
+};
+writeDeck('grammar_19_ser_estar', build(['ser', 'estar'].flatMap(inf =>
+  Object.entries(TENSES_19).map(([tense, forms]) => [inf, forms(inf), '_' + tense])), 'grammar_19_ser_estar'));
+
+// 19-1's adjectives that change meaning with ser or estar. The card gives the
+// meaning; the answer is the verb plus the adjective, either gender. (The page
+// prints ser bueno without buena; it agrees like the rest.)
+const SER_ESTAR_MEANINGS = [
+  ['bueno',      'ser',   'to be a good person or to be of good quality (of an item)'],
+  ['bueno',      'estar', 'to be tasty, to be good looking'],
+  ['despierto',  'ser',   'to be alert, to be smart'],
+  ['despierto',  'estar', 'to be awake'],
+  ['interesado', 'ser',   'to be self-interested, to be selfish'],
+  ['interesado', 'estar', 'to be interested in something/someone'],
+  ['listo',      'ser',   'to be shrewd, to be sly'],
+  ['listo',      'estar', 'to be ready'],
+  ['loco',       'ser',   'to be mentally unstable, to be crazy'],
+  ['loco',       'estar', 'to show a crazy reaction or behavior to a situation or circumstance'],
+];
+writeDeck('grammar_19_ser_estar_meanings', buildList(SER_ESTAR_MEANINGS.map(([adj, verb, en]) =>
+  [`${verb} ${adj} / ${verb} ${adj.replace(/o$/, 'a')}`, `${adj} — ${en}`, 'ser_or_estar']),
+  'grammar_19_ser_estar_meanings'));
+
+// 19-2: verbs that read differently in the preterite and the imperfect. The
+// card gives the English; the answer is the tense and the yo form, and typing
+// either one counts (the same "mood / form" style as the Unit 17 deck).
+const PRET = 'pretérito', IMPF = 'imperfecto';
+const PRET_IMPF_MEANINGS = [
+  ['conocer', PRET, 'I met'],
+  ['conocer', IMPF, 'I knew'],
+  ['saber',   PRET, 'I found out'],
+  ['saber',   IMPF, 'I knew'],
+  ['poder',   PRET, 'I managed to, I succeeded'],
+  ['poder',   IMPF, 'I was able to (had the ability)'],
+  ['querer',  PRET, 'I attempted, I tried'],
+  ['querer',  PRET, 'I refused', 'no '],
+  ['querer',  IMPF, 'I wanted'],
+];
+writeDeck('grammar_19_preterite_imperfect_meanings', buildList(PRET_IMPF_MEANINGS.map(([inf, tense, en, no = '']) =>
+  [`${tense} / ${no}${(tense === PRET ? tableForm(preteriteOf, 'preterite', inf) : imperfectFor(inf))[0]}`,
+   `${inf} — ${en}`, 'meaning_changes']), 'grammar_19_preterite_imperfect_meanings'));
+
+// ---------- Unit 20: present indicative; object pronouns ----------
+// Every verb in 20-1's tables, in the page's groups; the group is the section
+// suffix and shows as the drill tag. caer, dar, estar, saber, traer and ver
+// appear on the page by their yo form only; the drill asks for all six. (The
+// page prints "oimos"; the form is oímos.)
+// -uir verbs add y before every ending but nosotros/vosotros: influyo, influimos.
+const uirPresent = (inf) => { const s = inf.slice(0, -2);
+  return PRES_END.ir.map((e, i) => (i === 3 || i === 4 ? s : s + 'y') + e); };
+if (uirPresent('construir').join() !== tableForm(presentOf, 'present', 'construir').join())
+  throw new Error('the -uir rule disagrees with construir in PRESENT');
+const presentGroup = (verbs, suffix) => verbs.map(v => [v, tableForm(presentOf, 'present', v), suffix]);
+const PRESENT_20 = [
+  ...['dedicar', 'meter', 'recibir'].map(v => [v, regularPresent(v), '_regular']),
+  ...presentGroup(['pensar', 'pedir', 'poder'], '_stem_change'),
+  ...presentGroup(['conocer'], '_irregular_yo'),
+  ['producir', yoIrr('producir', 'produzco'), '_irregular_yo'],
+  ['proteger', yoIrr('proteger', 'protejo'),  '_irregular_yo'],
+  ['dirigir',  yoIrr('dirigir', 'dirijo'),    '_irregular_yo'],
+  ...presentGroup(['hacer', 'caer', 'dar', 'estar', 'saber', 'traer', 'ver'], '_irregular_yo'),
+  ...presentGroup(['tener', 'seguir', 'venir'], '_irregular_yo_and_stem_change'),
+  ...presentGroup(['ir', 'ser', 'oír'], '_irregular'),
+  ['influir',  uirPresent('influir'),         '_irregular'],
+];
+writeDeck('grammar_20_present', build(PRESENT_20, 'grammar_20_present'));
+
+// 20-2's table of direct and indirect object pronouns ("it" added to lo/la,
+// which the page's prose lists), then le/les becoming se before lo/la/los/las
+// (Sus padres se los dan), next to the page's me los and te los.
+const DO = 'objeto directo', IO = 'objeto indirecto', BOTH = 'dos pronombres';
+const OBJECT_PRONOUNS = [
+  ['me',        DO, 'me',                           'direct_object'],
+  ['te',        DO, 'you (informal)',               'direct_object'],
+  ['lo / la',   DO, 'him/her/it; you (formal)',     'direct_object'],
+  ['nos',       DO, 'us',                           'direct_object'],
+  ['os',        DO, 'you all (informal)',           'direct_object'],
+  ['los / las', DO, 'them; you (formal)',           'direct_object'],
+  ['me',        IO, 'to/for me',                    'indirect_object'],
+  ['te',        IO, 'to/for you (informal)',        'indirect_object'],
+  ['le',        IO, 'to/for him/her; you (formal)', 'indirect_object'],
+  ['nos',       IO, 'to/for us',                    'indirect_object'],
+  ['os',        IO, 'to/for you all (informal)',    'indirect_object'],
+  ['les',       IO, 'to/for them; you (formal)',    'indirect_object'],
+  ['se lo',     BOTH, 'le + lo (it to him/her/you)',        'double_object'],
+  ['se las',    BOTH, 'le + las (them to him/her/you)',     'double_object'],
+  ['se la',     BOTH, 'les + la (it to them/you all)',      'double_object'],
+  ['se los',    BOTH, 'les + los (them to them/you all)',   'double_object'],
+  ['me los',    BOTH, 'me + los (them to me)',              'double_object'],
+  ['te los',    BOTH, 'te + los (them to you)',             'double_object'],
+];
+writeDeck('grammar_20_object_pronouns', buildList(OBJECT_PRONOUNS.map(([sp, head, en, sec]) =>
+  [sp, `${head} — ${en}`, sec]), 'grammar_20_object_pronouns'));
+
+// ---------- Unit 21: the subjunctive in nominal and adverbial clauses ----------
+// 21-1's table: does the main verb assert or confirm (indicativo) or not
+// (subjuntivo)? Interleaved so that no run of the deck is all one mood. The
+// page's stem-change notes are left off (it marks sentir e>i, which is wrong
+// for the present). Two glosses differ from the page: ser triste is "to be
+// sad", not "to feel sad", and sentir is "to feel sorry", because sentir que
+// with the indicative means to sense that.
+const TRIGGERS = [
+  [IND, 'creer',                  'to believe'],
+  [SUB, 'no creer',               'to not believe'],
+  [SUB, 'dudar',                  'to doubt'],
+  [IND, 'estar seguro/segura de', 'to be sure'],
+  [SUB, 'negar',                  'to deny'],
+  [IND, 'pensar',                 'to think'],
+  [SUB, 'querer',                 'to want, to love'],
+  [SUB, 'preferir',               'to prefer'],
+  [IND, 'ser evidente',           'to be evident (es evidente que…)'],
+  [SUB, 'ser posible',            'to be possible (es posible que…)'],
+  [SUB, 'no ser',                 'to not be (no es que…)'],
+  [IND, 'ser obvio',              'to be obvious (es obvio que…)'],
+  [SUB, 'ser triste',             'to be sad (es triste que…)'],
+  [IND, 'ser verdad',             'to be true (es verdad que…)'],
+  [SUB, 'alegrarse (de)',         'to be happy/glad about'],
+  [SUB, 'sentir',                 'to feel sorry, to regret'],
+  [IND, 'decir',                  'to say'],
+  [SUB, 'pedir',                  'to ask for, to request'],
+  [SUB, 'ordenar',                'to order (a command)'],
+  [IND, 'informar',               'to inform'],
+  [SUB, 'aconsejar',              'to advise'],
+  [IND, 'notar',                  'to notice'],
+  [SUB, 'esperar',                'to expect, to hope'],
+  [SUB, 'desear',                 'to wish, to desire'],
+  [IND, 'oír',                    'to hear'],
+  [SUB, 'insistir en',            'to insist'],
+  [IND, 'ver',                    'to see'],
+  [SUB, 'sugerir',                'to suggest'],
+  [SUB, 'permitir',               'to permit'],
+];
+writeDeck('grammar_21_subjunctive_triggers', buildList(TRIGGERS.map(([mood, head, en]) =>
+  [mood, `${head} — ${en}`, 'nominal_clauses']), 'grammar_21_subjunctive_triggers'));
+
+// 21-2's two lists of conjunctions. A "(de)" becomes two accepted answers.
+// The page glosses para que as "for what"; the card says "so that", which is
+// what it means in an adverbial clause.
+const EITHER = 'indicativo o subjuntivo', ALWAYS = 'siempre subjuntivo';
+const CONJUNCTIONS = [
+  ['cuando / para cuando',          EITHER, 'when',           'indicative_or_subjunctive'],
+  ['después de que / después que',  EITHER, 'after',          'indicative_or_subjunctive'],
+  ['en cuanto / tan pronto como',   EITHER, 'as soon as',     'indicative_or_subjunctive'],
+  ['hasta que',                     EITHER, 'until',          'indicative_or_subjunctive'],
+  ['siempre que',                   EITHER, 'as long as',     'indicative_or_subjunctive'],
+  ['a menos que',                   ALWAYS, 'unless',         'always_subjunctive'],
+  ['antes de que / antes que',      ALWAYS, 'before',         'always_subjunctive'],
+  ['con tal de que / con tal que',  ALWAYS, 'provided that',  'always_subjunctive'],
+  ['en caso de que',                ALWAYS, 'in case (that)', 'always_subjunctive'],
+  ['para que',                      ALWAYS, 'so that',        'always_subjunctive'],
+  ['sin que',                       ALWAYS, 'without',        'always_subjunctive'],
+];
+writeDeck('grammar_21_adverbial_conjunctions', buildList(CONJUNCTIONS.map(([sp, head, en, sec]) =>
+  [sp, `${head} — ${en}`, sec]), 'grammar_21_adverbial_conjunctions'));
+
+// ---------- Unit 22: verbs like gustar; past subjunctive ----------
+// 22-1's sixteen verbs that work like gustar (me aburre, le duele). The page's
+// stem-change notes move to the end of the English.
+const GUSTAR_VERBS = [
+  ['aburrir',              'to bore'],
+  ['convenir',             'to be convenient, to suit (e>ie)'],
+  ['caer bien / caer mal', 'to (not) like (a person)'],
+  ['doler',                'to hurt (o>ue)'],
+  ['encantar',             'to like very much, to love'],
+  ['enojar',               'to annoy; to anger'],
+  ['faltar',               'to lack, to be short of'],
+  ['fascinar',             'to fascinate, to like very much'],
+  ['fastidiar',            'to irritate, to annoy'],
+  ['hacer falta',          'to need (lit., to be needed)'],
+  ['importar',             'to matter, to be important'],
+  ['interesar',            'to interest'],
+  ['molestar',             'to bother'],
+  ['parecer',              'to seem'],
+  ['preocupar',            'to worry'],
+  ['sorprender',           'to surprise'],
+];
+writeDeck('grammar_22_gustar_verbs', buildList(GUSTAR_VERBS.map(([sp, en]) =>
+  [sp, `como gustar — ${en}`, 'verbs_like_gustar']), 'grammar_22_gustar_verbs'));
+
+// 22-2: drop -ron from the preterite ellos form and add the -ra endings; the
+// page says the -se forms aren't practiced in this unit. trabajar is the
+// page's model, then its table, then querer and poder from its polite
+// requests (quisiera, pudiera).
+const pastSubjunctive = (ellos) => {
+  if (!/[ae]ron$/.test(ellos)) throw new Error('not a preterite ellos form: ' + ellos);
+  const base = ellos.slice(0, -3), accented = base.slice(0, -1) + {a: 'á', e: 'é'}[base.slice(-1)];
+  return [base + 'ra', base + 'ras', base + 'ra', accented + 'ramos', base + 'rais', base + 'ran'];
+};
+const ellosPreterite = (inf) => tableForm(preteriteOf, 'preterite', inf)[5];
+const PAST_SUBJUNCTIVE = [
+  ['trabajar', ar('trabajar')[5]],
+  ...['conducir', 'creer', 'dar', 'estar', 'pedir', 'sentir', 'dormir'].map(v => [v, ellosPreterite(v)]),
+  ['influir',  'influyeron'],                      // y, like creyeron and leyeron
+  ...['leer', 'saber', 'ir', 'ser', 'querer', 'poder'].map(v => [v, ellosPreterite(v)]),
+];
+writeDeck('grammar_22_past_subjunctive', build(PAST_SUBJUNCTIVE.map(([v, ellos]) => [v, pastSubjunctive(ellos)]),
+  'grammar_22_past_subjunctive', '_past_subjunctive'));
+
+// ---------- Unit 23: comparisons; relative pronouns ----------
+// 23-1: the irregular comparatives and superlatives, then the page's
+// patterns. "..." marks where the compared word goes. Typing ignores the
+// dots, so "tan como" and "tan ... como" both count.
+const COMPARISONS = [
+  ['mejor', 'comparativo', 'better (bueno)',             'irregular_comparatives'],
+  ['peor',  'comparativo', 'worse (malo)',               'irregular_comparatives'],
+  ['mayor', 'comparativo', 'bigger; older (grande)',     'irregular_comparatives'],
+  ['menor', 'comparativo', 'smaller; younger (pequeño)', 'irregular_comparatives'],
+  ['mejor', 'comparativo', 'better (bien)',              'irregular_comparatives'],
+  ['peor',  'comparativo', 'worse (mal)',                'irregular_comparatives'],
+  ['el mejor / la mejor', 'superlativo', 'the best',                   'superlatives'],
+  ['el peor / la peor',   'superlativo', 'the worst',                  'superlatives'],
+  ['el mayor / la mayor', 'superlativo', 'the biggest; the oldest',    'superlatives'],
+  ['el menor / la menor', 'superlativo', 'the smallest; the youngest', 'superlatives'],
+  ['el ... más ... de / la ... más ... de / los ... más ... de / las ... más ... de',
+   'superlativo', 'the most + adjective + in/of', 'superlatives'],
+  ['el ... menos ... de / la ... menos ... de / los ... menos ... de / las ... menos ... de',
+   'superlativo', 'the least + adjective + in/of', 'superlatives'],
+  ['tan ... como', 'comparación', 'as + adjective/adverb + as', 'patterns'],
+  ['tanto ... como / tanta ... como / tantos ... como / tantas ... como',
+   'comparación', 'as much/as many + noun + as', 'patterns'],
+  ['tanto como',    'comparación', 'verb + as much as',                    'patterns'],
+  ['más ... que',   'comparación', 'more + adjective/adverb/noun + than',  'patterns'],
+  ['menos ... que', 'comparación', 'less + adjective/adverb/noun + than',  'patterns'],
+  ['más que',       'comparación', 'verb + more than',                     'patterns'],
+  ['menos que',     'comparación', 'verb + less than',                     'patterns'],
+  ['más de',        'comparación', 'more than + number',                   'patterns'],
+  ['menos de',      'comparación', 'less than + number',                   'patterns'],
+  ['del que / de la que / de los que / de las que',
+   'comparación', 'than + verb, after más/menos + noun (Hay menos prejuicio ___ se dice.)', 'patterns'],
+];
+writeDeck('grammar_23_comparatives', buildList(COMPARISONS.map(([sp, head, en, sec]) =>
+  [sp, `${head} — ${en}`, sec]), 'grammar_23_comparatives'));
+
+// 23-2's list of relative pronouns, each with the page's note on its use.
+const RELATIVES = [
+  ['que',                                         'that, which, who (the most common: people, places, things and ideas)'],
+  ['quien / quienes',                             'who, whom (people only; after a preposition or between commas)'],
+  ['donde',                                       'where, in which'],
+  ['el que / la que / los que / las que',         'which (after a preposition; agrees with the noun it refers to)'],
+  ['el cual / la cual / los cuales / las cuales', 'which (like el que, in formal texts)'],
+  ['cuyo / cuya / cuyos / cuyas',                 'whose (agrees with the thing possessed)'],
+];
+writeDeck('grammar_23_relative_pronouns', buildList(RELATIVES.map(([sp, en]) =>
+  [sp, `pronombre relativo — ${en}`, 'relative_pronouns']), 'grammar_23_relative_pronouns'));
+
+// ---------- Unit 24: verbs used reflexively ----------
+// 24-1's conectarse grid plus the daily-routine verbs it names: the reflexive
+// pronoun, then the present form (o>ue acostarse, e>ie despertarse).
+const REFLEXIVE = ['me', 'te', 'se', 'nos', 'os', 'se'];
+const reflexive = (forms) => forms.map((f, i) => REFLEXIVE[i] + ' ' + f);
+writeDeck('grammar_24_reflexive_present', build([
+  ['conectarse',  reflexive(regularPresent('conectar'))],
+  ['acostarse',   reflexive(boot('acostar', 'acuest'))],
+  ['despertarse', reflexive(boot('despertar', 'despiert'))],
+  ['lavarse',     reflexive(regularPresent('lavar'))],
+], 'grammar_24_reflexive_present', '_present'));
+
+// 24-1's three lists: verbs used reciprocally, verbs of change, and verbs
+// whose meaning changes when used reflexively (headed by the plain verb). A
+// "(de)" becomes two accepted answers.
+const CHANGE = 'verbo de cambio', EACH_OTHER = 'recíproco';
+const USED_REFLEXIVELY = [
+  ['abrazarse',  EACH_OTHER, 'to hug each other',               'reciprocal'],
+  ['codearse',   EACH_OTHER, 'to rub elbows with each other',   'reciprocal'],
+  ['conocerse',  EACH_OTHER, 'to know each other',              'reciprocal'],
+  ['enamorarse', EACH_OTHER, 'to fall in love with each other', 'reciprocal'],
+  ['mirarse',    EACH_OTHER, 'to look at each other',           'reciprocal'],
+  ['tutearse',   EACH_OTHER, 'to use tú with each other',       'reciprocal'],
+  ['alegrarse / alegrarse de',     CHANGE, 'to get/become happy',      'verbs_of_change'],
+  ['convertirse / convertirse en', CHANGE, 'to become, to turn into',  'verbs_of_change'],
+  ['divertirse',                   CHANGE, 'to have fun',              'verbs_of_change'],
+  ['enamorarse / enamorarse de',   CHANGE, 'to fall in love',          'verbs_of_change'],
+  ['enojarse',                     CHANGE, 'to get/become angry',      'verbs_of_change'],
+  ['motivarse / motivarse a',      CHANGE, 'to be/get motivated (to)', 'verbs_of_change'],
+  ['olvidarse / olvidarse de',     CHANGE, 'to forget',                'verbs_of_change'],
+  ['oponerse',                     CHANGE, 'to oppose',                'verbs_of_change'],
+  ['ponerse de acuerdo',           CHANGE, 'to agree',                 'verbs_of_change'],
+  ['acordarse / acordarse de', 'acordar', 'to agree; used reflexively: to remember',         'meaning_changes'],
+  ['beberse',                  'beber',   'to drink; used reflexively: to drink up',         'meaning_changes'],
+  ['comerse',                  'comer',   'to eat; used reflexively: to eat up',             'meaning_changes'],
+  ['irse',                     'ir',      'to go; used reflexively: to leave',               'meaning_changes'],
+  ['llamarse',                 'llamar',  'to call; used reflexively: to be named',          'meaning_changes'],
+  ['llevarse bien con / llevarse mal con', 'llevar',
+   'to wear, to carry; used reflexively: to (not) get along with (someone)',                   'meaning_changes'],
+  ['parecerse',                'parecer', 'to seem, to appear; used reflexively: to look like', 'meaning_changes'],
+  ['ponerse',                  'poner',   'to put, to place; used reflexively: to put on; to become', 'meaning_changes'],
+];
+writeDeck('grammar_24_reflexive_verbs', buildList(USED_REFLEXIVELY.map(([sp, head, en, sec]) =>
+  [sp, `${head} — ${en}`, sec]), 'grammar_24_reflexive_verbs'));
 
 // This deck replaces the scraped grammar_17_2 (3 models + 6 irregulars). The
 // combined grammar deck gets the same rows in its place, so hiding a verb in

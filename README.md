@@ -64,11 +64,24 @@ Only the first answer to a card in a session is recorded. Without that, looping 
 
 ## Deck naming
 
-Vocabulary covers **units 1-18**. `output_full/` holds exactly **one** TSV per deck, named
+Vocabulary covers **units 1-24**. `output_full/` holds exactly **one** TSV per deck, named
 the way it appears in the app: `Unit 3 Vocab 1.tsv`, `Unit 11 Vocab 2.tsv`, plus named
 extras (`Unit 2 Classroom Phrases.tsv`, `Unit 4 Pronunciation.tsv`, `Unit 8
 Connectors.tsv`, `Unit 13 Time Expressions.tsv`, `Unit 16 Abbreviations.tsv`, `Unit 17
 Subjunctive Verbs.tsv`) and the combined `All Units Vocab.tsv`.
+
+Units 19-24 are laid out differently in the textbook: one main list per unit instead of
+two, plus a short *Palabras útiles para entender el texto* list for the unit's reading.
+So each has `Unit N Vocab.tsv` and `Unit N Reading Words.tsv`. Unit 23 has no reading
+deck, because its reading words are already in its main list.
+
+[grab_unit_vocab.mjs](grab_unit_vocab.mjs) builds those 11 decks from two sources, row by
+row. The **text** comes from the ADA page, and from the unit PDF for the reading words.
+The **audio** comes from the show_hide API. The API's text uses a compact notation,
+`alejar(se) de (la familia / los amigos)`, that typing mode can't grade. The ADA text
+spells every variant out (`alejar de / alejarse de / …`), and typing mode accepts any one
+of them. The script checks that each pair's words match, and refuses to write while a
+pair is neither fixed (`FIXES`) nor reviewed (`REVIEWED`).
 
 `Unit 17 Subjunctive Verbs.tsv` is hand-written from the class handout *Usos del
 subjuntivo*: every trigger word on it (*dudoso, mandar, ojalá, negar…*), once each,
@@ -92,6 +105,7 @@ The show_hide API text is occasionally mistyped where the ADA pages are correct 
 `dorado/dorado`, `sencillo/secilla`, `comprometido/compremetida`). Units 14-18 were
 diffed word-for-word against the ADA pages on import and eight such typos were repaired.
 Re-scraping those units will reintroduce them — re-check before shipping a refresh.
+Units 19-24 never take text from the API, so its typos there (five) don't reach the decks.
 
 ## Refresh the data
 
@@ -99,6 +113,7 @@ Whenever you want to pull new lessons or fix the bundle:
 
 ```bash
 node grab_all.mjs --ids output_full/found_ids.txt --out ./output_full   # re-fetch API decks
+node grab_unit_vocab.mjs         # units 19-24 vocab (ADA text + API audio); --dry-run to preview
 node gen_conjugation_decks.mjs   # regenerate the hand-authored grammar decks
 node gen_verb_charts.mjs         # regenerate Verb Charts (cross-checks every other deck)
 node build_flashcards.mjs        # bundle TSVs into index.html + stamp service-worker.js
@@ -109,7 +124,9 @@ git add -A && git commit -m "refresh content" && git push
 > **Heads-up:** `grab_all.mjs` writes raw `u<unit>_<nn>_<nn>.tsv` names and its own combined
 > file. After a re-fetch you must re-apply the friendly names (keeping the `v2` variant of
 > each pair, deleting the rest) and rebuild `All Units Vocab.tsv` by concatenating the
-> `Unit *.tsv` files — otherwise the app's library shows duplicates again.
+> `Unit *.tsv` files — otherwise the app's library shows duplicates again. The unit
+> 19-24 ids are commented out in `found_ids.txt` for this reason: `grab_unit_vocab.mjs`
+> owns those decks and their rows in `All Units Vocab.tsv`.
 
 ## Audio pipeline (dormant)
 
@@ -171,7 +188,7 @@ from a deck requires the matching `VERB_GLOSS` edit.
 
 ## Hand-authored grammar decks
 
-[gen_conjugation_decks.mjs](gen_conjugation_decks.mjs) writes every grammar deck that isn't scraped, including Unit 15's:
+[gen_conjugation_decks.mjs](gen_conjugation_decks.mjs) writes every grammar deck that isn't scraped. Besides the review drills for units 7, 12, 13 and 16, these:
 
 | Deck | Tab | What it drills |
 |---|---|---|
@@ -181,8 +198,23 @@ from a deck requires the matching `VERB_GLOSS` edit.
 | `grammar_15_perfect_in_context.tsv` | Grammar | fill-in sentences mixing both tenses |
 | `grammar_17_Subjunctive.tsv` | Conjugation | present subjunctive of all 19 verbs on the textbook's 17-2 page: regular models, the six irregulars (*dé, vaya, sea, haya, esté, sepa*), -car/-gar/-zar spelling changes, stem-changers (-ar/-er and -ir) and irregular-yo verbs; each tagged with its group |
 | `grammar_17_Subjunctive_or_Indicative.tsv` | Grammar | from the handout *Usos del subjuntivo*: a trigger phrase with the verb blanked (*ser — No creo que ___ verdad.*) → `subjuntivo / sea`; typing either the mood or the form counts. All 11 indicative triggers, each beside a close subjunctive one (*Creo que* / *No creo que*), plus *ojalá, tal vez, quizá* and three each of wanting and feelings. Forms are derived from the present and subjunctive tables |
+| `grammar_19_ser_estar.tsv` | Conjugation | ser and estar in the five tenses of page 19-1 (present, imperfect, preterite, future, conditional), one paradigm per verb and tense |
+| `grammar_19_ser_estar_meanings.tsv` | Grammar | 19-1's adjectives that change meaning: *listo — to be ready* → `estar listo / estar lista` |
+| `grammar_19_preterite_imperfect_meanings.tsv` | Grammar | 19-2's conocer, saber, poder, querer: *conocer — I met* → `pretérito / conocí`; typing the tense or the form counts |
+| `grammar_20_present.tsv` | Conjugation | all 24 verbs in page 20-1's tables, tagged with the page's group (regular, stem change, irregular yo, irregular yo and stem change, irregular) |
+| `grammar_20_object_pronouns.tsv` | Grammar | 20-2's direct and indirect object pronouns, and le/les becoming se (*le + lo* → `se lo`) |
+| `grammar_21_subjunctive_triggers.tsv` | Grammar | 21-1's table: *dudar — to doubt* → `subjuntivo`, *creer — to believe* → `indicativo` |
+| `grammar_21_adverbial_conjunctions.tsv` | Grammar | 21-2's conjunctions, headed by the mood they take: *siempre subjuntivo — unless* → `a menos que` |
+| `grammar_22_gustar_verbs.tsv` | Grammar | 22-1's sixteen verbs like gustar: *to bore* → `aburrir` |
+| `grammar_22_past_subjunctive.tsv` | Conjugation | past subjunctive, -ra forms only (as the textbook says): trabajar, page 22-2's table, and querer and poder from its polite requests; built from the preterite *ellos* form |
+| `grammar_23_comparatives.tsv` | Grammar | 23-1's irregular comparatives (*mejor, peor, mayor, menor*), superlatives, and patterns (*as + adjective + as* → `tan ... como`; typing ignores the dots) |
+| `grammar_23_relative_pronouns.tsv` | Grammar | 23-2's relative pronouns with when to use each: *whose* → `cuyo / cuya / cuyos / cuyas` |
+| `grammar_24_reflexive_present.tsv` | Conjugation | conectarse, acostarse, despertarse, lavarse with their pronouns (*me acuesto*) |
+| `grammar_24_reflexive_verbs.tsv` | Grammar | 24-1's reciprocal verbs, verbs of change, and verbs whose meaning changes (*ir — to go; used reflexively: to leave* → `irse`) |
 
-The generator checks its own output: agreement answers must be the participle with the right ending, and every sentence answer must be a real form of its tense. Labels must read `verb — rest` with one dash, because the app takes the verb from before it.
+Two unit 19-24 topics have no list on their page to make cards from, so they have no deck: the uses of *se* (24-2) and adjective clauses (the first half of 21-2).
+
+The generator checks its own output: agreement answers must be the participle with the right ending, and every sentence answer must be a real form of its tense. Labels must read `verb — rest` with one dash, because the app takes the verb from before it. A list card's text after the dash may not start with a subject pronoun (the app would read it as a conjugation row), and its answer may not contain a comma (typing mode splits answers on commas). A section headed by a label instead of a verb (*objeto directo*, *como gustar*) has to be listed in `NOT_A_VERB` in [test_verb_gloss.mjs](test_verb_gloss.mjs).
 
 When one verb appears in several paradigms, the section name carries the tense (`hablar_past_perfect`). The drill shows it as a tag under the infinitive and in the verb list; paradigms still identical after that get the lesson added ("Unit 16 · Grammar 1").
 
@@ -196,7 +228,7 @@ Grammar-tab decks open in **En → Sp**, so you see the clue and type the Spanis
 
 [gen_verb_charts.mjs](gen_verb_charts.mjs) writes `output_grammar/Verb Charts.tsv`: the 35 verbs of the class handout *Lista de verbos conjugados* (3 regular, 19 irregular, 13 stem- or spelling-changing), each as 11 paradigms in lesson `verb_charts`, sectioned `<verb>_<tense>`. The tenses run present, imperfect, preterite, future, conditional, present subjunctive, imperfect subjunctive, commands (7 rows: affirm. tú … Uds.), participles (*-ndo* and past), present perfect, past perfect. haber and poder have no commands, as in the handout.
 
-The forms are **derived, not typed out**: regular endings plus each verb's irregularities (yo form, stem change, strong preterite, future stem, tú command, participles). The generator then compares every form that another deck also teaches (present, preterite, imperfect, future, conditional, present subjunctive, participles, gerunds, tú and formal commands: 933 forms) and refuses to write the deck on any disagreement. A new deck with person labels must be added to its `DECK_TENSE` table. `node gen_verb_charts.mjs --print dar ir` prints charts one line per tense for proofreading.
+The forms are **derived, not typed out**: regular endings plus each verb's irregularities (yo form, stem change, strong preterite, future stem, tú command, participles). The generator then compares every form that another deck also teaches (present, preterite, imperfect, future, conditional, both subjunctives, participles, gerunds, tú and formal commands: 1,185 forms) and refuses to write the deck on any disagreement. A new deck with person labels must be added to its `DECK_TENSE` table. A deck holding several tenses (`grammar_15_2`, `grammar_19_ser_estar`) is marked `BY_SECTION` there instead, and each verb's section names its tense (`ser_preterite`). `node gen_verb_charts.mjs --print dar ir` prints charts one line per tense for proofreading.
 
 Two misprints in the handout are corrected: oír preterite vosotros *oístes* → *oísteis*, and the producir vosotros command *prudicid* → *producid*. reír accepts both *rio/rió* and *riais/riáis*.
 

@@ -1,0 +1,63 @@
+#separator:tab
+#html:false
+#tags column:3
+soy	ser — yo (I)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_present	
+eres	ser — tú (you, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_present	
+es	ser — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_present	
+somos	ser — nosotros/nosotras (we)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_present	
+sois	ser — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_present	
+son	ser — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_present	
+era	ser — yo (I)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_imperfect	
+eras	ser — tú (you, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_imperfect	
+era	ser — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_imperfect	
+éramos	ser — nosotros/nosotras (we)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_imperfect	
+erais	ser — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_imperfect	
+eran	ser — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_imperfect	
+fui	ser — yo (I)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_preterite	
+fuiste	ser — tú (you, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_preterite	
+fue	ser — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_preterite	
+fuimos	ser — nosotros/nosotras (we)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_preterite	
+fuisteis	ser — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_preterite	
+fueron	ser — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_preterite	
+seré	ser — yo (I)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_future	
+serás	ser — tú (you, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_future	
+será	ser — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_future	
+seremos	ser — nosotros/nosotras (we)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_future	
+seréis	ser — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_future	
+serán	ser — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_future	
+sería	ser — yo (I)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_conditional	
+serías	ser — tú (you, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_conditional	
+sería	ser — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_conditional	
+seríamos	ser — nosotros/nosotras (we)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_conditional	
+seríais	ser — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_conditional	
+serían	ser — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::ser_conditional	
+estoy	estar — yo (I)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_present	
+estás	estar — tú (you, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_present	
+está	estar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_present	
+estamos	estar — nosotros/nosotras (we)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_present	
+estáis	estar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_present	
+están	estar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_present	
+estaba	estar — yo (I)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_imperfect	
+estabas	estar — tú (you, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_imperfect	
+estaba	estar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_imperfect	
+estábamos	estar — nosotros/nosotras (we)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_imperfect	
+estabais	estar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_imperfect	
+estaban	estar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_imperfect	
+estuve	estar — yo (I)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_preterite	
+estuviste	estar — tú (you, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_preterite	
+estuvo	estar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_preterite	
+estuvimos	estar — nosotros/nosotras (we)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_preterite	
+estuvisteis	estar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_preterite	
+estuvieron	estar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_preterite	
+estaré	estar — yo (I)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_future	
+estarás	estar — tú (you, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_future	
+estará	estar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_future	
+estaremos	estar — nosotros/nosotras (we)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_future	
+estaréis	estar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_future	
+estarán	estar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_future	
+estaría	estar — yo (I)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_conditional	
+estarías	estar — tú (you, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_conditional	
+estaría	estar — él/ella; Ud. (he/she/it; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_conditional	
+estaríamos	estar — nosotros/nosotras (we)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_conditional	
+estaríais	estar — vosotros/vosotras (you all, informal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_conditional	
+estarían	estar — ellos/ellas; Uds. (they; you, formal)	Contrasena::lessons::grammar_19_ser_estar Contrasena::sections::estar_conditional	

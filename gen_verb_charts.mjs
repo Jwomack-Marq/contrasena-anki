@@ -247,16 +247,21 @@ for (const [lemma, c] of CHARTS) {
 // ---------- cross-check against the other decks ----------
 // Every form another deck already teaches must match the chart. Decks are
 // classified by tense; a new deck with person labels has to be added here.
+// A deck that holds several tenses names the tense in each verb's section
+// instead (haber_imperfect, ser_preterite): mark it BY_SECTION.
+const BY_SECTION = 'by section';
 const DECK_TENSE = {
   grammar_1_1: 'present', grammar_2_1: 'present', grammar_3_2: 'present',
   grammar_4_2: 'present', grammar_5_2: 'present', grammar_7_1: 'present',
-  grammar_7_present_irregulars_review: 'present',
+  grammar_7_present_irregulars_review: 'present', grammar_20_present: 'present',
   grammar_10_2: 'preterite', grammar_13_preterite_review: 'preterite',
   grammar_12_1: 'imperfect', grammar_12_imperfect_review: 'imperfect',
   grammar_16_1: 'future', grammar_16_future_review: 'future',
   grammar_16_2: 'conditional', grammar_16_conditional_review: 'conditional',
   grammar_17_Subjunctive: 'present_subjunctive', grammar_18_1: 'present_subjunctive',
+  grammar_22_past_subjunctive: 'imperfect_subjunctive',
   grammar_15_present_perfect: 'present_perfect', grammar_15_past_perfect: 'past_perfect',
+  grammar_15_2: BY_SECTION, grammar_19_ser_estar: BY_SECTION,
 };
 const norm = s => s.normalize('NFC').toLowerCase().trim();
 const alts = s => s.split('/').map(norm).filter(Boolean);
@@ -291,8 +296,10 @@ for (const file of readdirSync('output_grammar')) {
       check(file, lemma, 'commands', 2, neg(m[1]));
       check(file, lemma, 'commands', 6, neg(m[2]));
     } else if (personIndex(rest) >= 0) {
-      const tense = lesson === 'grammar_15_2' ? (section.endsWith('_imperfect') ? 'imperfect' : 'present') : DECK_TENSE[lesson];
-      if (!tense) { problems.push(`${file}: deck isn't in DECK_TENSE`); continue; }
+      let tense = DECK_TENSE[lesson];
+      if (tense === BY_SECTION) tense = section.startsWith(lemma + '_') ? section.slice(lemma.length + 1) : undefined;
+      if (!tense) { problems.push(`${file}: deck isn't in DECK_TENSE, or section ${section} names no tense`); continue; }
+      if (!STEPS.includes(tense)) { problems.push(`${file}: section ${section} names no chart tense`); continue; }
       check(file, lemma, tense, personIndex(rest), spanish);
     }
   }

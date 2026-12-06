@@ -39,3 +39,20 @@ https://contrasena.s3.us-east-2.amazonaws.com/ADA/u18/Grammar_18-2.html
 #   u9/Grammar_9-1  Reflexive verbs (run-on cells, no clean grid)
 #   u11/Grammar_11-* Object pronouns (not conjugation)
 #   u12/Grammar_12-2 Comparatives (not conjugation)
+#
+# Units 19-24 are hand-authored by gen_conjugation_decks.mjs instead, because their
+# grids (tense columns, "e>ie pensar" headers, -ra/-se columns) don't scrape cleanly.
+# Don't uncomment these: the scraper would write grammar_19_1.tsv and friends next to
+# the hand-authored decks. They're listed as the source pages for those decks.
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u19/Grammar_19-1.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u19/Grammar_19-2.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u20/Grammar_20-1.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u20/Grammar_20-2.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u21/Grammar_21-1.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u21/Grammar_21-2.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u22/Grammar_22-1.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u22/Grammar_22-2.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u23/Grammar_23-1.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u23/Grammar_23-2.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u24/Grammar_24-1.html
+#   https://contrasena.s3.us-east-2.amazonaws.com/ADA/u24/Grammar_24-2.html

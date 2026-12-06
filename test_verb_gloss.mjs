@@ -31,8 +31,18 @@ const app = new Function([
 const glossSrc = html.match(/const VERB_GLOSS = \{[\s\S]*?\n\};/)[0];
 const VERB_GLOSS = new Function('return ' + glossSrc.replace('const VERB_GLOSS = ', '').replace(/;$/, ''))();
 
-// Not a verb: grammar_10_2 carries a "common_ending" summary section.
-const NOT_A_VERB = new Set(['common ending']);
+// Not a verb: grammar_10_2 carries a "common_ending" summary section, and the
+// unit 19-24 list decks head some sections with a label (the card shows it)
+// rather than a verb. Listed one by one, so a misspelled verb still fails.
+const NOT_A_VERB = new Set(['common ending',
+  'bueno',                                                    // grammar_19_ser_estar_meanings
+  'objeto directo', 'objeto indirecto', 'dos pronombres',     // grammar_20_object_pronouns
+  'indicativo o subjuntivo', 'siempre subjuntivo',            // grammar_21_adverbial_conjunctions
+  'como gustar',                                              // grammar_22_gustar_verbs
+  'comparativo', 'superlativo', 'comparación',                // grammar_23_comparatives
+  'pronombre relativo',                                       // grammar_23_relative_pronouns
+  'recíproco', 'verbo de cambio',                             // grammar_24_reflexive_verbs
+]);
 
 let fail = 0;
 const ok = (c, m) => { console.log((c ? '  ok   ' : '  FAIL ') + m); if (!c) fail++; };

@@ -1,0 +1,25 @@
+#separator:tab
+#html:false
+#tags column:3
+mejor	comparativo — better (bueno)	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::irregular_comparatives	
+peor	comparativo — worse (malo)	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::irregular_comparatives	
+mayor	comparativo — bigger; older (grande)	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::irregular_comparatives	
+menor	comparativo — smaller; younger (pequeño)	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::irregular_comparatives	
+mejor	comparativo — better (bien)	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::irregular_comparatives	
+peor	comparativo — worse (mal)	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::irregular_comparatives	
+el mejor / la mejor	superlativo — the best	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::superlatives	
+el peor / la peor	superlativo — the worst	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::superlatives	
+el mayor / la mayor	superlativo — the biggest; the oldest	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::superlatives	
+el menor / la menor	superlativo — the smallest; the youngest	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::superlatives	
+el ... más ... de / la ... más ... de / los ... más ... de / las ... más ... de	superlativo — the most + adjective + in/of	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::superlatives	
+el ... menos ... de / la ... menos ... de / los ... menos ... de / las ... menos ... de	superlativo — the least + adjective + in/of	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::superlatives	
+tan ... como	comparación — as + adjective/adverb + as	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::patterns	
+tanto ... como / tanta ... como / tantos ... como / tantas ... como	comparación — as much/as many + noun + as	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::patterns	
+tanto como	comparación — verb + as much as	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::patterns	
+más ... que	comparación — more + adjective/adverb/noun + than	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::patterns	
+menos ... que	comparación — less + adjective/adverb/noun + than	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::patterns	
+más que	comparación — verb + more than	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::patterns	
+menos que	comparación — verb + less than	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::patterns	
+más de	comparación — more than + number	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::patterns	
+menos de	comparación — less than + number	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::patterns	
+del que / de la que / de los que / de las que	comparación — than + verb, after más/menos + noun (Hay menos prejuicio ___ se dice.)	Contrasena::lessons::grammar_23_comparatives Contrasena::sections::patterns	

@@ -1,0 +1,21 @@
+#separator:tab
+#html:false
+#tags column:3
+me	objeto directo — me	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::direct_object	
+te	objeto directo — you (informal)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::direct_object	
+lo / la	objeto directo — him/her/it; you (formal)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::direct_object	
+nos	objeto directo — us	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::direct_object	
+os	objeto directo — you all (informal)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::direct_object	
+los / las	objeto directo — them; you (formal)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::direct_object	
+me	objeto indirecto — to/for me	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::indirect_object	
+te	objeto indirecto — to/for you (informal)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::indirect_object	
+le	objeto indirecto — to/for him/her; you (formal)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::indirect_object	
+nos	objeto indirecto — to/for us	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::indirect_object	
+os	objeto indirecto — to/for you all (informal)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::indirect_object	
+les	objeto indirecto — to/for them; you (formal)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::indirect_object	
+se lo	dos pronombres — le + lo (it to him/her/you)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::double_object	
+se las	dos pronombres — le + las (them to him/her/you)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::double_object	
+se la	dos pronombres — les + la (it to them/you all)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::double_object	
+se los	dos pronombres — les + los (them to them/you all)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::double_object	
+me los	dos pronombres — me + los (them to me)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::double_object	
+te los	dos pronombres — te + los (them to you)	Contrasena::lessons::grammar_20_object_pronouns Contrasena::sections::double_object	
