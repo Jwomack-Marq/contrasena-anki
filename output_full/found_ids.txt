@@ -73,3 +73,12 @@ u18_18_02
 u18_18_02v2
 u18_18_03
 u18_18_03v2
+# Units 19-24: one show_hide lesson each, with v1 and v2. Their decks are built by
+# grab_unit_vocab.mjs (ADA/PDF text + this audio), which reads these lessons itself,
+# so they stay commented out here: grab_all would write compact-notation duplicates.
+# u19_19_02 u19_19_02v2
+# u20_20_01 u20_20_01v2
+# u21_21_02 u21_21_02v2
+# u22_22_01 u22_22_01v2
+# u23_23_02 u23_23_02v2
+# u24_24_01 u24_24_01v2

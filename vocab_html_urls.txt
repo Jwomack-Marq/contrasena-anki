@@ -2,7 +2,7 @@
 # This is the authoritative vocab source: clean two-column Spanish|English tables,
 # real UTF-8 accents, correct column order. It replaces the older PDF extraction
 # (grab_pdfs.mjs), which had reversed columns, section headers leaked as cards,
-# and split/truncated entries. Covers units 1-18, both parts.
+# and split/truncated entries. Covers units 1-24 (1-18 in two parts, 19-24 in one).
 #
 # NOTE: units 14-18 were NOT scraped from here — their decks come from the
 # show_hide API via grab_all.mjs, which carries real audio. These URLs are kept
@@ -46,3 +46,13 @@ https://contrasena.s3.us-east-2.amazonaws.com/ADA/u17/Contrasena_Vocabulario_17-
 https://contrasena.s3.us-east-2.amazonaws.com/ADA/u17/Contrasena_Vocabulario_17-2.html
 https://contrasena.s3.us-east-2.amazonaws.com/ADA/u18/Contrasena_Vocabulario_18-1.html
 https://contrasena.s3.us-east-2.amazonaws.com/ADA/u18/Contrasena_Vocabulario_18-2.html
+# Units 19-24 have ONE page each (no -1/-2). Their decks come from grab_unit_vocab.mjs,
+# which reads these pages for the text and pairs them with the show_hide audio. Like
+# units 14-18, the command above would write audio-less copies of them (named after
+# the file, since there is no -1/-2 to make a u{N}_v{P} id from).
+https://contrasena.s3.us-east-2.amazonaws.com/ADA/u19/Contrasena_Vocabulario_19.html
+https://contrasena.s3.us-east-2.amazonaws.com/ADA/u20/Contrasena_Vocabulario_20.html
+https://contrasena.s3.us-east-2.amazonaws.com/ADA/u21/Contrasena_Vocabulario_21.html
+https://contrasena.s3.us-east-2.amazonaws.com/ADA/u22/Contrasena_Vocabulario_22.html
+https://contrasena.s3.us-east-2.amazonaws.com/ADA/u23/Contrasena_Vocabulario_23.html
+https://contrasena.s3.us-east-2.amazonaws.com/ADA/u24/Contrasena_Vocabulario_24.html
